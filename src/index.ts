@@ -289,7 +289,117 @@ function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
 
 // Fungsi-fungsi fitur: masih kerangka, diisi pada progress berikutnya (void)
 function tambahTransaksi(): void {
-  tampilkanBelumTersedia('Tambah Transaksi (Create)', 3);
+  // Fitur Create: Menambah transaksi baru ke array daftarTransaksi (void)
+function tambahTransaksi(): void {
+  console.log('\n--- TAMBAH TRANSAKSI PEMESANAN TIKET ---');
+
+  // 1. Input ID unik & Nama Pembeli dengan validasi
+  const idBaru: number = inputIdUnik();
+  const namaPembeli: string = inputTeksWajib('Masukkan Nama Pembeli: ');
+
+  // 2. Pilih Kategori Tiket
+  console.log('\nPilih Kategori Tiket:');
+  console.log('1. VIP      (Presale Rp 1.500.000 / Normal Rp 2.000.000)');
+  console.log('2. CAT 1    (Rp 1.000.000)');
+  console.log('3. Festival (Rp 500.000)');
+  const pilKategori: number = inputAngkaRentang('Pilih kategori (1-3): ', 1, 3);
+
+  let kategori: Kategori = 'Festival';
+  if (pilKategori === 1) {
+    kategori = 'VIP';
+  } else if (pilKategori === 2) {
+    kategori = 'CAT 1';
+  }
+
+  // 3. Pilih Fase Penjualan & Opsi Kaos (khusus VIP)
+  let fase: Fase = '-';
+  let beliKaos: boolean = false;
+
+  if (kategori === 'VIP') {
+    console.log('\nPilih Fase Penjualan VIP:');
+    console.log('1. Presale (Tiket Rp 1.500.000, Kaos Rp 150.000)');
+    console.log('2. Normal  (Tiket Rp 2.000.000, Kaos Rp 250.000)');
+    const pilFase: number = inputAngkaRentang('Pilih fase (1-2): ', 1, 2);
+    fase = pilFase === 1 ? 'Presale' : 'Normal';
+
+    while (true) {
+      const jawabKaos: string = readlineSync
+        .question('Beli Kaos Official VIP? (y/n): ')
+        .trim()
+        .toLowerCase();
+      if (jawabKaos === 'y') {
+        beliKaos = true;
+        break;
+      } else if (jawabKaos === 'n') {
+        beliKaos = false;
+        break;
+      } else {
+        console.log('[!] Masukkan hanya huruf "y" untuk Ya atau "n" untuk Tidak.');
+      }
+    }
+  }
+
+  // 4. Pilih Metode Pembayaran
+  console.log('\nPilih Metode Pembayaran:');
+  console.log('1. Transfer Bank (Biaya Admin Rp 5.000)');
+  console.log('2. E-Wallet      (Biaya Admin Rp 2.000)');
+  console.log('3. Kartu Kredit  (Biaya Admin Rp 10.000)');
+  const pilMetode: number = inputAngkaRentang('Pilih metode pembayaran (1-3): ', 1, 3);
+
+  let metode: Metode = 'Transfer Bank';
+  if (pilMetode === 2) {
+    metode = 'E-Wallet';
+  } else if (pilMetode === 3) {
+    metode = 'Kartu Kredit';
+  }
+
+  // 5. Hitung komponen biaya menggunakan fungsi bertipe
+  const hargaTiket: number = hitungHargaTiket(kategori, fase);
+  const hargaKaos: number = hitungHargaKaos(kategori, fase, beliKaos);
+  const biayaAdmin: number = hitungBiayaAdmin(metode);
+  const total: number = hitungTotalBayar(hargaTiket, hargaKaos, biayaAdmin);
+
+  if (!cekTotalValid(total, hargaTiket)) {
+    console.log('[!] Terjadi kesalahan perhitungan biaya. Transaksi dibatalkan.');
+    return;
+  }
+
+  // 6. Simpan transaksi ke dalam array menggunakan push()
+  const transaksiBaru: TransaksiTiket = {
+    id: idBaru,
+    nama: namaPembeli,
+    kategori,
+    fase,
+    beliKaos,
+    metode,
+    hargaTiket,
+    hargaKaos,
+    biayaAdmin,
+    total,
+  };
+  daftarTransaksi.push(transaksiBaru);
+
+  if (idBaru >= idBerikutnya) {
+    idBerikutnya = idBaru + 1;
+  }
+
+  // 7. Tampilkan struk ringkasan transaksi
+  console.log('\n==========================================');
+  console.log('      TRANSAKSI BERHASIL DISIMPAN!        ');
+  console.log('==========================================');
+  console.log(`ID Transaksi   : ${transaksiBaru.id}`);
+  console.log(`Nama Pembeli   : ${transaksiBaru.nama}`);
+  console.log(`Kategori Tiket : ${transaksiBaru.kategori} (Fase: ${transaksiBaru.fase})`);
+  console.log(`Kaos Official  : ${transaksiBaru.beliKaos ? 'Ya' : 'Tidak'}`);
+  console.log(`Metode Bayar   : ${transaksiBaru.metode}`);
+  console.log(`Loket Layanan  : Loket ${tentukanLoket(transaksiBaru.id)}`);
+  console.log('------------------------------------------');
+  console.log(`Harga Tiket    : Rp ${transaksiBaru.hargaTiket}`);
+  console.log(`Harga Kaos     : Rp ${transaksiBaru.hargaKaos}`);
+  console.log(`Biaya Admin    : Rp ${transaksiBaru.biayaAdmin}`);
+  console.log(`TOTAL BAYAR    : Rp ${transaksiBaru.total}`);
+  console.log('==========================================');
+}
 }
 function lihatSemuaTransaksi(): void {
   tampilkanBelumTersedia('Lihat Semua Data (Read)', 4);
