@@ -30,6 +30,16 @@
 
 ---
 
+### 3. Progress 3 — Implementasi Fitur Create & Validasi Input Dasar (30 November 2026)
+
+| No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 3) |
+|---|---|---|---|---|---|
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-create-transaksi` | Implementasi fitur utama `tambahTransaksi()` (input properti pesanan lengkap, kalkulasi biaya otomatis, penyimpanan objek baru ke `daftarTransaksi` menggunakan `.push()`, dan cetak struk transaksi), pengelolaan *Pull Request* ber-review (`develop` $\rightarrow$ `main`), serta pembaruan `README.md`. |
+| 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-validasi-input` | Implementasi modul validasi input dasar (`inputTeksWajib`, `inputAngkaRentang`, `cekIdDuplikat`, `inputIdUnik`) untuk menangani input kosong, bukan angka (`NaN`), nilai negatif, dan duplikasi ID, serta pembaruan langkah algoritma fitur Create pada **BAB I Sub-bab 1.5** laporan. |
+| 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-integrasi-create` | Integrasi fungsi validasi dan `tambahTransaksi()` ke dalam `mainMenu()`, pembersihan kode uji coba sementara di `src/index.ts`, pengujian skenario Create & validasi input untuk **Screenshot No. 2**, serta pembaruan **Tabel 3.1** dan **Tabel Kontribusi 3.2** pada draf laporan di `docs/`. |
+
+---
+
 ## B. Proposal & Analisis Awal
 
 ### 1. Tema & Deskripsi Masalah
