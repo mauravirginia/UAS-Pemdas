@@ -1,22 +1,22 @@
 import readlineSync from 'readline-sync';
+
 // ===== BLOK 1: TIPE DATA & HARGA TIKET (Maura) =====
 
 type Kategori = 'VIP' | 'CAT 1' | 'Festival';
 type Fase = 'Presale' | 'Normal' | '-';
 type Metode = 'Transfer Bank' | 'E-Wallet' | 'Kartu Kredit';
 
-
 interface TransaksiTiket {
-  id: number;           
-  nama: string;         
-  kategori: Kategori;   
-  fase: Fase;           
-  beliKaos: boolean;    
-  metode: Metode;       
-  hargaTiket: number;   
-  hargaKaos: number;    
-  biayaAdmin: number;   
-  total: number;        
+  id: number;
+  nama: string;
+  kategori: Kategori;
+  fase: Fase;
+  beliKaos: boolean;
+  metode: Metode;
+  hargaTiket: number;
+  hargaKaos: number;
+  biayaAdmin: number;
+  total: number;
 }
 
 const daftarTransaksi: TransaksiTiket[] = [];
@@ -30,34 +30,34 @@ function hitungHargaTiket(kategori: Kategori, fase: Fase): number {
   switch (kategori) {
     case 'VIP':
       if (fase === 'Presale') {
-        harga = 1500000; 
+        harga = 1500000;
       } else if (fase === 'Normal') {
         harga = 2000000;
       }
       break;
     case 'CAT 1':
-      harga = 1000000; 
+      harga = 1000000;
       break;
     case 'Festival':
       harga = 500000;
       break;
     default:
-      harga = 0; 
+      harga = 0;
       break;
   }
-  return harga; 
+  return harga;
 }
 
 // Fungsi menghitung harga kaos official (return number)
 function hitungHargaKaos(kategori: Kategori, fase: Fase, beliKaos: boolean): number {
-  let harga: number = 0; 
-  switch (kategori) {            
+  let harga: number = 0;
+  switch (kategori) {
     case 'VIP':
-      if (beliKaos) {            
-        if (fase === 'Presale') { 
-          harga = 150000;         
+      if (beliKaos) {
+        if (fase === 'Presale') {
+          harga = 150000;
         } else {
-          harga = 250000;         
+          harga = 250000;
         }
       }
       break;
@@ -75,8 +75,14 @@ function hitungHargaKaos(kategori: Kategori, fase: Fase, beliKaos: boolean): num
 }
 
 // Fungsi menambah satu data seed ke array (void, tanpa return)
-function tambahSeed(nama: string, kategori: Kategori, fase: Fase, beliKaos: boolean,
-  metode: Metode, biayaAdmin: number): void {
+function tambahSeed(
+  nama: string,
+  kategori: Kategori,
+  fase: Fase,
+  beliKaos: boolean,
+  metode: Metode,
+  biayaAdmin: number
+): void {
   const hargaTiket: number = hitungHargaTiket(kategori, fase);
   const hargaKaos: number = hitungHargaKaos(kategori, fase, beliKaos);
   let total: number = 0;
@@ -86,8 +92,16 @@ function tambahSeed(nama: string, kategori: Kategori, fase: Fase, beliKaos: bool
 
   // push: memasukkan data ke akhir array
   daftarTransaksi.push({
-    id: idBerikutnya, nama, kategori, fase, beliKaos, metode,
-    hargaTiket, hargaKaos, biayaAdmin, total,
+    id: idBerikutnya,
+    nama,
+    kategori,
+    fase,
+    beliKaos,
+    metode,
+    hargaTiket,
+    hargaKaos,
+    biayaAdmin,
+    total,
   });
   idBerikutnya += 1;
 }
@@ -101,18 +115,11 @@ function isiDataAwal(): void {
   tambahSeed('Eko Prasetyo', 'VIP', 'Normal', false, 'Transfer Bank', 5000);
 }
 
-// ---- TES SEMENTARA ----
-// isiDataAwal();
-// console.log(NAMA_FESTIVAL);
-// console.log(daftarTransaksi);
-
-
-// ===== BLOK 2: BIAYA ADMIN & TOTAL (Nanda) =====
 // ===== BLOK 2: BIAYA ADMIN, TOTAL BAYAR & OPERATOR (Nanda) =====
 
 // Fungsi menentukan biaya admin dari metode pembayaran (return number)
 function hitungBiayaAdmin(metode: Metode): number {
-  let biaya: number = 0; 
+  let biaya: number = 0;
   switch (metode) {
     case 'Transfer Bank':
       biaya = 5000;
@@ -127,7 +134,7 @@ function hitungBiayaAdmin(metode: Metode): number {
       biaya = 0;
       break;
   }
-  return biaya; 
+  return biaya;
 }
 
 // Fungsi menghitung total bayar (return number)
@@ -135,10 +142,10 @@ function hitungTotalBayar(hargaTiket: number, hargaKaos: number, biayaAdmin: num
   let total: number = 0;
   if (hargaTiket > 0 && biayaAdmin >= 0) {
     total += hargaTiket;
-    total += hargaKaos; 
+    total += hargaKaos;
     total += biayaAdmin;
   }
-  return total; 
+  return total;
 }
 
 // Fungsi memeriksa apakah total bayar masuk akal (return boolean)
@@ -152,10 +159,10 @@ function hitungPersenHemat(): number {
   const hargaNormal: number = hitungHargaTiket('VIP', 'Normal');
   const hargaPresale: number = hitungHargaTiket('VIP', 'Presale');
   let hasil: number = hargaNormal;
-  hasil -= hargaPresale;  
-  hasil *= 100;           
-  hasil /= hargaNormal;   
-  return hasil;           
+  hasil -= hargaPresale;
+  hasil *= 100;
+  hasil /= hargaNormal;
+  return hasil;
 }
 
 // Fungsi menghitung rata-rata total transaksi (return number)
@@ -167,7 +174,7 @@ function hitungRataRata(data: TransaksiTiket[]): number {
   for (const t of data) {
     jumlah += t.total;
   }
-  return Math.round(jumlah / data.length); 
+  return Math.round(jumlah / data.length);
 }
 
 // Fungsi menentukan nomor loket dari id (return number)
@@ -175,17 +182,187 @@ function tentukanLoket(id: number): number {
   return (id % 3) + 1;
 }
 
-// ---- TES SEMENTARA ----
-// console.log(hitungBiayaAdmin('E-Wallet'));           // 2000
-// console.log(hitungTotalBayar(1500000, 150000, 5000)); // 1655000
-// console.log(cekTotalValid(1655000, 1500000));        // true
-// console.log(hitungPersenHemat());                    // 25
-// console.log(tentukanLoket(4));                       // 2
+// ===== BLOK 3: VALIDASI INPUT & FITUR CREATE (Progress 3) =====
 
+// Validasi 1: Memastikan input teks tidak kosong (return string)
+function inputTeksWajib(pertanyaan: string): string {
+  while (true) {
+    const nilai: string = readlineSync.question(pertanyaan).trim();
+    if (nilai === '') {
+      console.log('[!] Input tidak boleh kosong. Silakan isi kembali.');
+    } else {
+      return nilai;
+    }
+  }
+}
 
+// Validasi 2: Memastikan input berupa angka valid, tidak NaN, dan tidak negatif (return number)
+function inputAngkaRentang(pertanyaan: string, min: number, max: number): number {
+  while (true) {
+    const teks: string = readlineSync.question(pertanyaan).trim();
+    if (teks === '') {
+      console.log('[!] Input tidak boleh kosong.');
+      continue;
+    }
+    const angka: number = Number(teks);
+    if (Number.isNaN(angka) || !Number.isInteger(angka)) {
+      console.log('[!] Input harus berupa angka bulat yang valid (bukan huruf/simbol).');
+    } else if (angka < 0) {
+      console.log('[!] Nilai tidak boleh negatif.');
+    } else if (angka < min || angka > max) {
+      console.log(`[!] Pilihan harus berada di rentang ${min} sampai ${max}.`);
+    } else {
+      return angka;
+    }
+  }
+}
 
-// ===== BLOK 3: MENU UTAMA & LOOP (Kevin) =====
-// Catatan: baris import di bawah ditaruh PALING ATAS file src/index.ts
+// Validasi 3: Mengecek apakah ID sudah digunakan di daftarTransaksi (return boolean)
+function cekIdDuplikat(idCek: number): boolean {
+  for (const item of daftarTransaksi) {
+    if (item.id === idCek) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Validasi 4: Input ID unik (tidak kosong, bukan NaN, positif, dan tidak duplikat)
+function inputIdUnik(): number {
+  while (true) {
+    const teks: string = readlineSync.question(
+      `Masukkan ID Transaksi (saran ID baru: ${idBerikutnya}): `
+    ).trim();
+    if (teks === '') {
+      console.log('[!] ID transaksi tidak boleh kosong.');
+      continue;
+    }
+    const idInput: number = Number(teks);
+    if (Number.isNaN(idInput) || !Number.isInteger(idInput)) {
+      console.log('[!] ID transaksi harus berupa angka bulat.');
+    } else if (idInput <= 0) {
+      console.log('[!] ID transaksi harus bernilai positif (lebih dari 0).');
+    } else if (cekIdDuplikat(idInput)) {
+      console.log(`[!] ID ${idInput} sudah terdaftar! Gunakan nomor ID yang lain.`);
+    } else {
+      return idInput;
+    }
+  }
+}
+
+// Fitur Create: Menambah transaksi baru ke array daftarTransaksi (void)
+function tambahTransaksi(): void {
+  console.log('\n--- TAMBAH TRANSAKSI PEMESANAN TIKET ---');
+
+  // 1. Input ID unik & Nama Pembeli dengan validasi
+  const idBaru: number = inputIdUnik();
+  const namaPembeli: string = inputTeksWajib('Masukkan Nama Pembeli: ');
+
+  // 2. Pilih Kategori Tiket
+  console.log('\nPilih Kategori Tiket:');
+  console.log('1. VIP      (Presale Rp 1.500.000 / Normal Rp 2.000.000)');
+  console.log('2. CAT 1    (Rp 1.000.000)');
+  console.log('3. Festival (Rp 500.000)');
+  const pilKategori: number = inputAngkaRentang('Pilih kategori (1-3): ', 1, 3);
+
+  let kategori: Kategori = 'Festival';
+  if (pilKategori === 1) {
+    kategori = 'VIP';
+  } else if (pilKategori === 2) {
+    kategori = 'CAT 1';
+  }
+
+  // 3. Pilih Fase Penjualan & Opsi Kaos (khusus VIP)
+  let fase: Fase = '-';
+  let beliKaos: boolean = false;
+
+  if (kategori === 'VIP') {
+    console.log('\nPilih Fase Penjualan VIP:');
+    console.log('1. Presale (Tiket Rp 1.500.000, Kaos Rp 150.000)');
+    console.log('2. Normal  (Tiket Rp 2.000.000, Kaos Rp 250.000)');
+    const pilFase: number = inputAngkaRentang('Pilih fase (1-2): ', 1, 2);
+    fase = pilFase === 1 ? 'Presale' : 'Normal';
+
+    while (true) {
+      const jawabKaos: string = readlineSync
+        .question('Beli Kaos Official VIP? (y/n): ')
+        .trim()
+        .toLowerCase();
+      if (jawabKaos === 'y') {
+        beliKaos = true;
+        break;
+      } else if (jawabKaos === 'n') {
+        beliKaos = false;
+        break;
+      } else {
+        console.log('[!] Masukkan hanya huruf "y" untuk Ya atau "n" untuk Tidak.');
+      }
+    }
+  }
+
+  // 4. Pilih Metode Pembayaran
+  console.log('\nPilih Metode Pembayaran:');
+  console.log('1. Transfer Bank (Biaya Admin Rp 5.000)');
+  console.log('2. E-Wallet      (Biaya Admin Rp 2.000)');
+  console.log('3. Kartu Kredit  (Biaya Admin Rp 10.000)');
+  const pilMetode: number = inputAngkaRentang('Pilih metode pembayaran (1-3): ', 1, 3);
+
+  let metode: Metode = 'Transfer Bank';
+  if (pilMetode === 2) {
+    metode = 'E-Wallet';
+  } else if (pilMetode === 3) {
+    metode = 'Kartu Kredit';
+  }
+
+  // 5. Hitung komponen biaya menggunakan fungsi bertipe
+  const hargaTiket: number = hitungHargaTiket(kategori, fase);
+  const hargaKaos: number = hitungHargaKaos(kategori, fase, beliKaos);
+  const biayaAdmin: number = hitungBiayaAdmin(metode);
+  const total: number = hitungTotalBayar(hargaTiket, hargaKaos, biayaAdmin);
+
+  if (!cekTotalValid(total, hargaTiket)) {
+    console.log('[!] Terjadi kesalahan perhitungan biaya. Transaksi dibatalkan.');
+    return;
+  }
+
+  // 6. Simpan transaksi ke dalam array menggunakan push()
+  const transaksiBaru: TransaksiTiket = {
+    id: idBaru,
+    nama: namaPembeli,
+    kategori,
+    fase,
+    beliKaos,
+    metode,
+    hargaTiket,
+    hargaKaos,
+    biayaAdmin,
+    total,
+  };
+  daftarTransaksi.push(transaksiBaru);
+
+  if (idBaru >= idBerikutnya) {
+    idBerikutnya = idBaru + 1;
+  }
+
+  // 7. Tampilkan struk ringkasan transaksi
+  console.log('\n==========================================');
+  console.log('      TRANSAKSI BERHASIL DISIMPAN!        ');
+  console.log('==========================================');
+  console.log(`ID Transaksi   : ${transaksiBaru.id}`);
+  console.log(`Nama Pembeli   : ${transaksiBaru.nama}`);
+  console.log(`Kategori Tiket : ${transaksiBaru.kategori} (Fase: ${transaksiBaru.fase})`);
+  console.log(`Kaos Official  : ${transaksiBaru.beliKaos ? 'Ya' : 'Tidak'}`);
+  console.log(`Metode Bayar   : ${transaksiBaru.metode}`);
+  console.log(`Loket Layanan  : Loket ${tentukanLoket(transaksiBaru.id)}`);
+  console.log('------------------------------------------');
+  console.log(`Harga Tiket    : Rp ${transaksiBaru.hargaTiket}`);
+  console.log(`Harga Kaos     : Rp ${transaksiBaru.hargaKaos}`);
+  console.log(`Biaya Admin    : Rp ${transaksiBaru.biayaAdmin}`);
+  console.log(`TOTAL BAYAR    : Rp ${transaksiBaru.total}`);
+  console.log('==========================================');
+}
+
+// ===== BLOK 4: MENU UTAMA & LOOP (Kevin) =====
 
 // Fungsi menampilkan banner selamat datang (tanpa parameter, void)
 function tampilkanWelcome(): void {
@@ -219,10 +396,7 @@ function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
   console.log(`\n[Info] Fitur ${namaFitur} akan dikerjakan pada Progress ${progress}.`);
 }
 
-// Fungsi-fungsi fitur: masih kerangka, diisi pada progress berikutnya (void)
-function tambahTransaksi(): void {
-  tampilkanBelumTersedia('Tambah Transaksi (Create)', 3);
-}
+// Fungsi-fungsi fitur berikutnya (masih kerangka)
 function lihatSemuaTransaksi(): void {
   tampilkanBelumTersedia('Lihat Semua Data (Read)', 4);
 }
@@ -241,17 +415,17 @@ function cariTransaksi(): void {
 
 // Fungsi utama: menu berulang sampai pengguna memilih keluar (void)
 function mainMenu(): void {
-  isiDataAwal();       
-  tampilkanWelcome();  
+  isiDataAwal();
+  tampilkanWelcome();
 
-  let jalan: boolean = true; 
+  let jalan: boolean = true;
   do {
     tampilkanMenuUtama();
     const pilihan: string = readlineSync.question('Pilih menu (0-6): ').trim();
 
     if (pilihan === '') {
       console.log('[!] Pilihan tidak boleh kosong, pilih 0 sampai 6.');
-      continue; 
+      continue;
     }
 
     switch (pilihan) {
@@ -274,14 +448,14 @@ function mainMenu(): void {
         cariTransaksi();
         break;
       case '0':
-        jalan = false; 
+        jalan = false;
         break;
       default:
-
         console.log('[!] Pilihan menu tidak valid, pilih 0 sampai 6.');
         break;
     }
   } while (jalan);
+
   console.log('\n==========================================');
   console.log('    Terima kasih sudah membeli tiket!     ');
   console.log('==========================================');
