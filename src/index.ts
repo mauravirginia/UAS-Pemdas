@@ -1,22 +1,22 @@
 import readlineSync from 'readline-sync';
+
 // ===== BLOK 1: TIPE DATA & HARGA TIKET (Maura) =====
 
 type Kategori = 'VIP' | 'CAT 1' | 'Festival';
 type Fase = 'Presale' | 'Normal' | '-';
 type Metode = 'Transfer Bank' | 'E-Wallet' | 'Kartu Kredit';
 
-
 interface TransaksiTiket {
-  id: number;           
-  nama: string;         
-  kategori: Kategori;   
-  fase: Fase;           
-  beliKaos: boolean;    
-  metode: Metode;       
-  hargaTiket: number;   
-  hargaKaos: number;    
-  biayaAdmin: number;   
-  total: number;        
+  id: number;
+  nama: string;
+  kategori: Kategori;
+  fase: Fase;
+  beliKaos: boolean;
+  metode: Metode;
+  hargaTiket: number;
+  hargaKaos: number;
+  biayaAdmin: number;
+  total: number;
 }
 
 const daftarTransaksi: TransaksiTiket[] = [];
@@ -30,34 +30,34 @@ function hitungHargaTiket(kategori: Kategori, fase: Fase): number {
   switch (kategori) {
     case 'VIP':
       if (fase === 'Presale') {
-        harga = 1500000; 
+        harga = 1500000;
       } else if (fase === 'Normal') {
         harga = 2000000;
       }
       break;
     case 'CAT 1':
-      harga = 1000000; 
+      harga = 1000000;
       break;
     case 'Festival':
       harga = 500000;
       break;
     default:
-      harga = 0; 
+      harga = 0;
       break;
   }
-  return harga; 
+  return harga;
 }
 
 // Fungsi menghitung harga kaos official (return number)
 function hitungHargaKaos(kategori: Kategori, fase: Fase, beliKaos: boolean): number {
-  let harga: number = 0; 
-  switch (kategori) {            
+  let harga: number = 0;
+  switch (kategori) {
     case 'VIP':
-      if (beliKaos) {            
-        if (fase === 'Presale') { 
-          harga = 150000;         
+      if (beliKaos) {
+        if (fase === 'Presale') {
+          harga = 150000;
         } else {
-          harga = 250000;         
+          harga = 250000;
         }
       }
       break;
@@ -75,8 +75,14 @@ function hitungHargaKaos(kategori: Kategori, fase: Fase, beliKaos: boolean): num
 }
 
 // Fungsi menambah satu data seed ke array (void, tanpa return)
-function tambahSeed(nama: string, kategori: Kategori, fase: Fase, beliKaos: boolean,
-  metode: Metode, biayaAdmin: number): void {
+function tambahSeed(
+  nama: string,
+  kategori: Kategori,
+  fase: Fase,
+  beliKaos: boolean,
+  metode: Metode,
+  biayaAdmin: number
+): void {
   const hargaTiket: number = hitungHargaTiket(kategori, fase);
   const hargaKaos: number = hitungHargaKaos(kategori, fase, beliKaos);
   let total: number = 0;
@@ -86,8 +92,16 @@ function tambahSeed(nama: string, kategori: Kategori, fase: Fase, beliKaos: bool
 
   // push: memasukkan data ke akhir array
   daftarTransaksi.push({
-    id: idBerikutnya, nama, kategori, fase, beliKaos, metode,
-    hargaTiket, hargaKaos, biayaAdmin, total,
+    id: idBerikutnya,
+    nama,
+    kategori,
+    fase,
+    beliKaos,
+    metode,
+    hargaTiket,
+    hargaKaos,
+    biayaAdmin,
+    total,
   });
   idBerikutnya += 1;
 }
@@ -101,18 +115,11 @@ function isiDataAwal(): void {
   tambahSeed('Eko Prasetyo', 'VIP', 'Normal', false, 'Transfer Bank', 5000);
 }
 
-// ---- TES SEMENTARA ----
-// isiDataAwal();
-// console.log(NAMA_FESTIVAL);
-// console.log(daftarTransaksi);
-
-
-// ===== BLOK 2: BIAYA ADMIN & TOTAL (Nanda) =====
 // ===== BLOK 2: BIAYA ADMIN, TOTAL BAYAR & OPERATOR (Nanda) =====
 
 // Fungsi menentukan biaya admin dari metode pembayaran (return number)
 function hitungBiayaAdmin(metode: Metode): number {
-  let biaya: number = 0; 
+  let biaya: number = 0;
   switch (metode) {
     case 'Transfer Bank':
       biaya = 5000;
@@ -127,7 +134,7 @@ function hitungBiayaAdmin(metode: Metode): number {
       biaya = 0;
       break;
   }
-  return biaya; 
+  return biaya;
 }
 
 // Fungsi menghitung total bayar (return number)
@@ -135,10 +142,10 @@ function hitungTotalBayar(hargaTiket: number, hargaKaos: number, biayaAdmin: num
   let total: number = 0;
   if (hargaTiket > 0 && biayaAdmin >= 0) {
     total += hargaTiket;
-    total += hargaKaos; 
+    total += hargaKaos;
     total += biayaAdmin;
   }
-  return total; 
+  return total;
 }
 
 // Fungsi memeriksa apakah total bayar masuk akal (return boolean)
@@ -152,10 +159,10 @@ function hitungPersenHemat(): number {
   const hargaNormal: number = hitungHargaTiket('VIP', 'Normal');
   const hargaPresale: number = hitungHargaTiket('VIP', 'Presale');
   let hasil: number = hargaNormal;
-  hasil -= hargaPresale;  
-  hasil *= 100;           
-  hasil /= hargaNormal;   
-  return hasil;           
+  hasil -= hargaPresale;
+  hasil *= 100;
+  hasil /= hargaNormal;
+  return hasil;
 }
 
 // Fungsi menghitung rata-rata total transaksi (return number)
@@ -167,7 +174,7 @@ function hitungRataRata(data: TransaksiTiket[]): number {
   for (const t of data) {
     jumlah += t.total;
   }
-  return Math.round(jumlah / data.length); 
+  return Math.round(jumlah / data.length);
 }
 
 // Fungsi menentukan nomor loket dari id (return number)
@@ -243,53 +250,7 @@ function inputIdUnik(): number {
   }
 }
 
-// ---- TES SEMENTARA ----
-// console.log(hitungBiayaAdmin('E-Wallet'));           // 2000
-// console.log(hitungTotalBayar(1500000, 150000, 5000)); // 1655000
-// console.log(cekTotalValid(1655000, 1500000));        // true
-// console.log(hitungPersenHemat());                    // 25
-// console.log(tentukanLoket(4));                       // 2
-
-
-
-// ===== BLOK 3: MENU UTAMA & LOOP (Kevin) =====
-// Catatan: baris import di bawah ditaruh PALING ATAS file src/index.ts
-
-// Fungsi menampilkan banner selamat datang (tanpa parameter, void)
-function tampilkanWelcome(): void {
-  console.log('==========================================');
-  console.log('   SELAMAT DATANG DI KASIR TIKET KONSER   ');
-  console.log('      FESTIVAL MUSIK NIKMATI SUARA        ');
-  console.log('==========================================');
-}
-
-// Fungsi menampilkan menu utama beserta jumlah data (tanpa parameter, void)
-function tampilkanMenuUtama(): void {
-  console.log('\n================ MENU UTAMA ==============');
-  console.log('1. Tambah Transaksi   (Create)');
-  console.log('2. Lihat Semua Data   (Read)');
-  console.log('3. Detail Transaksi   (Read by ID)');
-  console.log('4. Ubah Transaksi     (Update)');
-  console.log('5. Hapus Transaksi    (Delete)');
-  console.log('6. Cari Transaksi     (Search)');
-  console.log('0. Keluar');
-  console.log('==========================================');
-
-  if (daftarTransaksi.length === 0) {
-    console.log('Belum ada data transaksi.');
-  } else {
-    console.log(`Jumlah data transaksi: ${daftarTransaksi.length}`);
-  }
-}
-
-// Fungsi menampilkan pesan fitur yang belum dikerjakan (void, dengan parameter)
-function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
-  console.log(`\n[Info] Fitur ${namaFitur} akan dikerjakan pada Progress ${progress}.`);
-}
-
-// Fungsi-fungsi fitur: masih kerangka, diisi pada progress berikutnya (void)
-function tambahTransaksi(): void {
-  // Fitur Create: Menambah transaksi baru ke array daftarTransaksi (void)
+// Fitur Create: Menambah transaksi baru ke array daftarTransaksi (void)
 function tambahTransaksi(): void {
   console.log('\n--- TAMBAH TRANSAKSI PEMESANAN TIKET ---');
 
@@ -400,7 +361,42 @@ function tambahTransaksi(): void {
   console.log(`TOTAL BAYAR    : Rp ${transaksiBaru.total}`);
   console.log('==========================================');
 }
+
+// ===== BLOK 4: MENU UTAMA & LOOP (Kevin) =====
+
+// Fungsi menampilkan banner selamat datang (tanpa parameter, void)
+function tampilkanWelcome(): void {
+  console.log('==========================================');
+  console.log('   SELAMAT DATANG DI KASIR TIKET KONSER   ');
+  console.log('      FESTIVAL MUSIK NIKMATI SUARA        ');
+  console.log('==========================================');
 }
+
+// Fungsi menampilkan menu utama beserta jumlah data (tanpa parameter, void)
+function tampilkanMenuUtama(): void {
+  console.log('\n================ MENU UTAMA ==============');
+  console.log('1. Tambah Transaksi   (Create)');
+  console.log('2. Lihat Semua Data   (Read)');
+  console.log('3. Detail Transaksi   (Read by ID)');
+  console.log('4. Ubah Transaksi     (Update)');
+  console.log('5. Hapus Transaksi    (Delete)');
+  console.log('6. Cari Transaksi     (Search)');
+  console.log('0. Keluar');
+  console.log('==========================================');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('Belum ada data transaksi.');
+  } else {
+    console.log(`Jumlah data transaksi: ${daftarTransaksi.length}`);
+  }
+}
+
+// Fungsi menampilkan pesan fitur yang belum dikerjakan (void, dengan parameter)
+function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
+  console.log(`\n[Info] Fitur ${namaFitur} akan dikerjakan pada Progress ${progress}.`);
+}
+
+// Fungsi-fungsi fitur berikutnya (masih kerangka)
 function lihatSemuaTransaksi(): void {
   tampilkanBelumTersedia('Lihat Semua Data (Read)', 4);
 }
@@ -419,17 +415,17 @@ function cariTransaksi(): void {
 
 // Fungsi utama: menu berulang sampai pengguna memilih keluar (void)
 function mainMenu(): void {
-  isiDataAwal();       
-  tampilkanWelcome();  
+  isiDataAwal();
+  tampilkanWelcome();
 
-  let jalan: boolean = true; 
+  let jalan: boolean = true;
   do {
     tampilkanMenuUtama();
     const pilihan: string = readlineSync.question('Pilih menu (0-6): ').trim();
 
     if (pilihan === '') {
       console.log('[!] Pilihan tidak boleh kosong, pilih 0 sampai 6.');
-      continue; 
+      continue;
     }
 
     switch (pilihan) {
@@ -452,22 +448,17 @@ function mainMenu(): void {
         cariTransaksi();
         break;
       case '0':
-        jalan = false; 
+        jalan = false;
         break;
       default:
-
         console.log('[!] Pilihan menu tidak valid, pilih 0 sampai 6.');
         break;
     }
   } while (jalan);
+
   console.log('\n==========================================');
   console.log('    Terima kasih sudah membeli tiket!     ');
   console.log('==========================================');
 }
 
 mainMenu();
-
-console.log("hello console");
-console.log("mora coba1");
-
-
