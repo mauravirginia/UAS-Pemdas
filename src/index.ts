@@ -175,6 +175,74 @@ function tentukanLoket(id: number): number {
   return (id % 3) + 1;
 }
 
+// ===== BLOK 3: VALIDASI INPUT & FITUR CREATE (Progress 3) =====
+
+// Validasi 1: Memastikan input teks tidak kosong (return string)
+function inputTeksWajib(pertanyaan: string): string {
+  while (true) {
+    const nilai: string = readlineSync.question(pertanyaan).trim();
+    if (nilai === '') {
+      console.log('[!] Input tidak boleh kosong. Silakan isi kembali.');
+    } else {
+      return nilai;
+    }
+  }
+}
+
+// Validasi 2: Memastikan input berupa angka valid, tidak NaN, dan tidak negatif (return number)
+function inputAngkaRentang(pertanyaan: string, min: number, max: number): number {
+  while (true) {
+    const teks: string = readlineSync.question(pertanyaan).trim();
+    if (teks === '') {
+      console.log('[!] Input tidak boleh kosong.');
+      continue;
+    }
+    const angka: number = Number(teks);
+    if (Number.isNaN(angka) || !Number.isInteger(angka)) {
+      console.log('[!] Input harus berupa angka bulat yang valid (bukan huruf/simbol).');
+    } else if (angka < 0) {
+      console.log('[!] Nilai tidak boleh negatif.');
+    } else if (angka < min || angka > max) {
+      console.log(`[!] Pilihan harus berada di rentang ${min} sampai ${max}.`);
+    } else {
+      return angka;
+    }
+  }
+}
+
+// Validasi 3: Mengecek apakah ID sudah digunakan di daftarTransaksi (return boolean)
+function cekIdDuplikat(idCek: number): boolean {
+  for (const item of daftarTransaksi) {
+    if (item.id === idCek) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Validasi 4: Input ID unik (tidak kosong, bukan NaN, positif, dan tidak duplikat)
+function inputIdUnik(): number {
+  while (true) {
+    const teks: string = readlineSync.question(
+      `Masukkan ID Transaksi (saran ID baru: ${idBerikutnya}): `
+    ).trim();
+    if (teks === '') {
+      console.log('[!] ID transaksi tidak boleh kosong.');
+      continue;
+    }
+    const idInput: number = Number(teks);
+    if (Number.isNaN(idInput) || !Number.isInteger(idInput)) {
+      console.log('[!] ID transaksi harus berupa angka bulat.');
+    } else if (idInput <= 0) {
+      console.log('[!] ID transaksi harus bernilai positif (lebih dari 0).');
+    } else if (cekIdDuplikat(idInput)) {
+      console.log(`[!] ID ${idInput} sudah terdaftar! Gunakan nomor ID yang lain.`);
+    } else {
+      return idInput;
+    }
+  }
+}
+
 // ---- TES SEMENTARA ----
 // console.log(hitungBiayaAdmin('E-Wallet'));           // 2000
 // console.log(hitungTotalBayar(1500000, 150000, 5000)); // 1655000
