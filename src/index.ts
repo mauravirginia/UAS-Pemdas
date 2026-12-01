@@ -444,7 +444,8 @@ function detailTransaksi(): void {
   if (!transaksiDitemukan) {
     console.log(`[!] Transaksi dengan ID ${idCari} tidak ditemukan.`);
     return;
-  }
+  } 
+  
 
   console.log('\n==========================================');
   console.log(`      DETAIL TRANSAKSI (ID: ${transaksiDitemukan.id})           `);
