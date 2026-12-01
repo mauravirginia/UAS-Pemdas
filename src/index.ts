@@ -398,8 +398,35 @@ function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
 
 // Fungsi-fungsi fitur berikutnya (masih kerangka)
 function lihatSemuaTransaksi(): void {
-  tampilkanBelumTersedia('Lihat Semua Data (Read)', 4);
+  console.log('\n================================================================================');
+  console.log('                      DAFTAR SELURUH TRANSAKSI TIKET KONSER                     ');
+  console.log('================================================================================');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang tersimpan.');
+    console.log('================================================================================');
+    return;
+  }
+
+  console.log('ID | Nama Pembeli       | Kategori | Fase    | Kaos  | Metode        | Total');
+  console.log('--------------------------------------------------------------------------------');
+
+  for (let i = 0; i < daftarTransaksi.length; i++) {
+    const t: TransaksiTiket = daftarTransaksi[i];
+    const idStr: string = String(t.id).padEnd(2, ' ');
+    const namaStr: string = t.nama.padEnd(18, ' ');
+    const katStr: string = t.kategori.padEnd(8, ' ');
+    const faseStr: string = t.fase.padEnd(7, ' ');
+    const kaosStr: string = (t.beliKaos ? 'Ya' : 'Tidak').padEnd(5, ' ');
+    const metStr: string = t.metode.padEnd(13, ' ');
+    console.log(`${idStr} | ${namaStr} | ${katStr} | ${faseStr} | ${kaosStr} | ${metStr} | Rp ${t.total}`);
+  }
+
+  console.log('--------------------------------------------------------------------------------');
+  console.log(`Total Transaksi : ${daftarTransaksi.length} data | Rata-rata Pembelian : Rp ${hitungRataRata(daftarTransaksi)}`);
+  console.log('================================================================================');
 }
+
 function detailTransaksi(): void {
   tampilkanBelumTersedia('Detail Transaksi (Read by ID)', 4);
 }
