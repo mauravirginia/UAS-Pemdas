@@ -428,8 +428,42 @@ function lihatSemuaTransaksi(): void {
 }
 
 function detailTransaksi(): void {
-  tampilkanBelumTersedia('Detail Transaksi (Read by ID)', 4);
+  console.log('\n--- DETAIL TRANSAKSI PEMESANAN TIKET ---');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang tersimpan.');
+    return;
+  }
+
+  const idCari: number = inputAngkaRentang('Masukkan ID Transaksi yang dicari: ', 1, 999999);
+
+  const transaksiDitemukan: TransaksiTiket | undefined = daftarTransaksi.find(
+    (item: TransaksiTiket) => item.id === idCari
+  );
+
+  if (!transaksiDitemukan) {
+    console.log(`[!] Transaksi dengan ID ${idCari} tidak ditemukan.`);
+    return;
+  }
+
+  console.log('\n==========================================');
+  console.log(`      DETAIL TRANSAKSI (ID: ${transaksiDitemukan.id})           `);
+  console.log('==========================================');
+  console.log(`ID Transaksi   : ${transaksiDitemukan.id}`);
+  console.log(`Nama Pembeli   : ${transaksiDitemukan.nama}`);
+  console.log(`Kategori Tiket : ${transaksiDitemukan.kategori}`);
+  console.log(`Fase Penjualan : ${transaksiDitemukan.fase}`);
+  console.log(`Kaos Official  : ${transaksiDitemukan.beliKaos ? 'Ya' : 'Tidak'}`);
+  console.log(`Metode Bayar   : ${transaksiDitemukan.metode}`);
+  console.log(`Loket Layanan  : Loket ${tentukanLoket(transaksiDitemukan.id)}`);
+  console.log('------------------------------------------');
+  console.log(`Harga Tiket    : Rp ${transaksiDitemukan.hargaTiket}`);
+  console.log(`Harga Kaos     : Rp ${transaksiDitemukan.hargaKaos}`);
+  console.log(`Biaya Admin    : Rp ${transaksiDitemukan.biayaAdmin}`);
+  console.log(`TOTAL BAYAR    : Rp ${transaksiDitemukan.total}`);
+  console.log('==========================================');
 }
+
 function ubahTransaksi(): void {
   tampilkanBelumTersedia('Ubah Transaksi (Update)', 5);
 }
