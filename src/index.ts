@@ -393,7 +393,6 @@ function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
   console.log(`\n[Info] Fitur ${namaFitur} akan dikerjakan pada Progress ${progress}.`);
 }
 
-// Fungsi-fungsi fitur berikutnya (masih kerangka)
 function lihatSemuaTransaksi(): void {
   console.log('\n================================================================================');
   console.log('                      DAFTAR SELURUH TRANSAKSI TIKET KONSER                     ');
