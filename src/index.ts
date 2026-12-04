@@ -325,7 +325,7 @@ function tambahTransaksi(): void {
     return;
   }
 
-  // 6. Simpan transaksi ke dalam array menggunakan push()
+
   const transaksiBaru: TransaksiTiket = {
     id: idBaru,
     nama: namaPembeli,
@@ -344,7 +344,6 @@ function tambahTransaksi(): void {
     idBerikutnya = idBaru + 1;
   }
 
-  // 7. Tampilkan struk ringkasan transaksi
   console.log('\n==========================================');
   console.log('      TRANSAKSI BERHASIL DISIMPAN!        ');
   console.log('==========================================');
@@ -363,8 +362,6 @@ function tambahTransaksi(): void {
 }
 
 // ===== BLOK 4: MENU UTAMA & LOOP (Kevin) =====
-
-// Fungsi menampilkan banner selamat datang (tanpa parameter, void)
 function tampilkanWelcome(): void {
   console.log('==========================================');
   console.log('   SELAMAT DATANG DI KASIR TIKET KONSER   ');
@@ -372,7 +369,7 @@ function tampilkanWelcome(): void {
   console.log('==========================================');
 }
 
-// Fungsi menampilkan menu utama beserta jumlah data (tanpa parameter, void)
+//fitur menu utama
 function tampilkanMenuUtama(): void {
   console.log('\n================ MENU UTAMA ==============');
   console.log('1. Tambah Transaksi   (Create)');
@@ -391,12 +388,11 @@ function tampilkanMenuUtama(): void {
   }
 }
 
-// Fungsi menampilkan pesan fitur yang belum dikerjakan (void, dengan parameter)
+//fungsi menampilkan pesan fitur yang belum dikerjakan
 function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
   console.log(`\n[Info] Fitur ${namaFitur} akan dikerjakan pada Progress ${progress}.`);
 }
 
-// Fungsi-fungsi fitur berikutnya (masih kerangka)
 function lihatSemuaTransaksi(): void {
   console.log('\n================================================================================');
   console.log('                      DAFTAR SELURUH TRANSAKSI TIKET KONSER                     ');
@@ -465,12 +461,192 @@ function detailTransaksi(): void {
   console.log('==========================================');
 }
 
+//fitur update
 function ubahTransaksi(): void {
-  tampilkanBelumTersedia('Ubah Transaksi (Update)', 5);
+  console.log('\n--- UBAH DATA TRANSAKSI (UPDATE) ---');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang dapat diubah.');
+    return;
+  }
+
+  const idUbah: number = inputAngkaRentang('Masukkan ID Transaksi yang akan diubah: ', 1, 999999);
+  const indeks: number = daftarTransaksi.findIndex((item: TransaksiTiket) => item.id === idUbah);
+
+  if (indeks === -1) {
+    console.log(`[!] Transaksi dengan ID ${idUbah} tidak ditemukan.`);
+    return;
+  }
+
+  const dataLama: TransaksiTiket = daftarTransaksi[indeks];
+  console.log('\nData Transaksi Saat Ini:');
+  console.log(`- Nama Pembeli   : ${dataLama.nama}`);
+  console.log(`- Kategori Tiket : ${dataLama.kategori} (Fase: ${dataLama.fase})`);
+  console.log(`- Kaos Official  : ${dataLama.beliKaos ? 'Ya' : 'Tidak'}`);
+  console.log(`- Metode Bayar   : ${dataLama.metode}`);
+  console.log(`- Total Bayar    : Rp ${dataLama.total}`);
+  console.log('(Tekan Enter langsung pada kolom yang tidak ingin diubah)\n');
+
+  //ubah nama pembeli
+  const inputNamaBaru: string = readlineSync
+    .question(`Nama Pembeli baru [${dataLama.nama}]: `)
+    .trim();
+  const namaBaru: string = inputNamaBaru !== '' ? inputNamaBaru : dataLama.nama;
+
+  //ubah kategori tiket
+  let kategoriBaru: Kategori = dataLama.kategori;
+  while (true) {
+    const inputKat: string = readlineSync
+      .question(`Kategori baru (1. VIP, 2. CAT 1, 3. Festival) [${dataLama.kategori}]: `)
+      .trim();
+    if (inputKat === '') {
+      break;
+    } else if (inputKat === '1') {
+      kategoriBaru = 'VIP';
+      break;
+    } else if (inputKat === '2') {
+      kategoriBaru = 'CAT 1';
+      break;
+    } else if (inputKat === '3') {
+      kategoriBaru = 'Festival';
+      break;
+    } else {
+      console.log('[!] Pilihan tidak valid. Masukkan 1, 2, 3, atau tekan Enter untuk melewati.');
+    }
+  }
+
+  // ubah fase+kaos khusus vip
+  let faseBaru: Fase = '-';
+  let beliKaosBaru: boolean = false;
+
+  if (kategoriBaru === 'VIP') {
+    const defaultFase: Fase = dataLama.fase === '-' ? 'Normal' : dataLama.fase;
+    faseBaru = defaultFase;
+    while (true) {
+      const inputFase: string = readlineSync
+        .question(`Fase VIP baru (1. Presale, 2. Normal) [${defaultFase}]: `)
+        .trim();
+      if (inputFase === '') {
+        break;
+      } else if (inputFase === '1') {
+        faseBaru = 'Presale';
+        break;
+      } else if (inputFase === '2') {
+        faseBaru = 'Normal';
+        break;
+      } else {
+        console.log('[!] Pilihan tidak valid. Masukkan 1, 2, atau tekan Enter.');
+      }
+    }
+
+    beliKaosBaru = dataLama.kategori === 'VIP' ? dataLama.beliKaos : false;
+    while (true) {
+      const inputKaos: string = readlineSync
+        .question(`Beli Kaos VIP? (y/n) [${beliKaosBaru ? 'y' : 'n'}]: `)
+        .trim()
+        .toLowerCase();
+      if (inputKaos === '') {
+        break;
+      } else if (inputKaos === 'y') {
+        beliKaosBaru = true;
+        break;
+      } else if (inputKaos === 'n') {
+        beliKaosBaru = false;
+        break;
+      } else {
+        console.log('[!] Masukkan "y", "n", atau tekan Enter.');
+      }
+    }
+  }
+
+  //opisional klo mau ubah metode pembayaran
+  let metodeBaru: Metode = dataLama.metode;
+  while (true) {
+    const inputMet: string = readlineSync
+      .question(`Metode baru (1. Transfer Bank, 2. E-Wallet, 3. Kartu Kredit) [${dataLama.metode}]: `)
+      .trim();
+    if (inputMet === '') {
+      break;
+    } else if (inputMet === '1') {
+      metodeBaru = 'Transfer Bank';
+      break;
+    } else if (inputMet === '2') {
+      metodeBaru = 'E-Wallet';
+      break;
+    } else if (inputMet === '3') {
+      metodeBaru = 'Kartu Kredit';
+      break;
+    } else {
+      console.log('[!] Pilihan tidak valid. Masukkan 1, 2, 3, atau tekan Enter.');
+    }
+  }
+
+  //hitung ulang komponen biaya
+  const hargaTiketBaru: number = hitungHargaTiket(kategoriBaru, faseBaru);
+  const hargaKaosBaru: number = hitungHargaKaos(kategoriBaru, faseBaru, beliKaosBaru);
+  const biayaAdminBaru: number = hitungBiayaAdmin(metodeBaru);
+  const totalBaru: number = hitungTotalBayar(hargaTiketBaru, hargaKaosBaru, biayaAdminBaru);
+
+  daftarTransaksi[indeks] = {
+    id: dataLama.id,
+    nama: namaBaru,
+    kategori: kategoriBaru,
+    fase: faseBaru,
+    beliKaos: beliKaosBaru,
+    metode: metodeBaru,
+    hargaTiket: hargaTiketBaru,
+    hargaKaos: hargaKaosBaru,
+    biayaAdmin: biayaAdminBaru,
+    total: totalBaru,
+  };
+
+  console.log('\n[v] Data transaksi berhasil diperbarui!');
+  console.log(`Total Bayar Terbaru: Rp ${totalBaru}`);
 }
+
+//fitur delete
 function hapusTransaksi(): void {
-  tampilkanBelumTersedia('Hapus Transaksi (Delete)', 5);
+  console.log('\n--- HAPUS / BATALKAN TRANSAKSI (DELETE) ---');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang dapat dihapus.');
+    return;
+  }
+
+  const idHapus: number = inputAngkaRentang('Masukkan ID Transaksi yang akan dihapus: ', 1, 999999);
+  const indeks: number = daftarTransaksi.findIndex((item: TransaksiTiket) => item.id === idHapus);
+
+  if (indeks === -1) {
+    console.log(`[!] Transaksi dengan ID ${idHapus} tidak ditemukan.`);
+    return;
+  }
+
+  const target: TransaksiTiket = daftarTransaksi[indeks];
+  console.log('\nRincian Transaksi yang Akan Dihapus:');
+  console.log(`- ID Transaksi   : ${target.id}`);
+  console.log(`- Nama Pembeli   : ${target.nama}`);
+  console.log(`- Kategori Tiket : ${target.kategori} (Fase: ${target.fase})`);
+  console.log(`- Total Bayar    : Rp ${target.total}`);
+
+  while (true) {
+    const konfirmasi: string = readlineSync
+      .question('Apakah Anda yakin ingin menghapus transaksi ini? (y/n): ')
+      .trim()
+      .toLowerCase();
+
+    if (konfirmasi === 'y') {
+      daftarTransaksi.splice(indeks, 1);
+      console.log(`\n[v] Transaksi ID ${idHapus} (${target.nama}) berhasil dihapus.`);
+      break;
+    } else if (konfirmasi === 'n') {
+      console.log('\n[Info] Penghapusan transaksi dibatalkan.');
+      break;
+    } else {
+      console.log('[!] Input tidak valid. Masukkan huruf "y" untuk Ya atau "n" untuk Batal.');
+    }
+  }
 }
+
 function cariTransaksi(): void {
   tampilkanBelumTersedia('Cari Transaksi (Search)', 6);
 }
