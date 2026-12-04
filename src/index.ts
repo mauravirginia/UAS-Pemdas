@@ -605,9 +605,49 @@ function ubahTransaksi(): void {
   console.log(`Total Bayar Terbaru: Rp ${totalBaru}`);
 }
 
+//fitur delete
 function hapusTransaksi(): void {
-  tampilkanBelumTersedia('Hapus Transaksi (Delete)', 5);
+  console.log('\n--- HAPUS / BATALKAN TRANSAKSI (DELETE) ---');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang dapat dihapus.');
+    return;
+  }
+
+  const idHapus: number = inputAngkaRentang('Masukkan ID Transaksi yang akan dihapus: ', 1, 999999);
+  const indeks: number = daftarTransaksi.findIndex((item: TransaksiTiket) => item.id === idHapus);
+
+  if (indeks === -1) {
+    console.log(`[!] Transaksi dengan ID ${idHapus} tidak ditemukan.`);
+    return;
+  }
+
+  const target: TransaksiTiket = daftarTransaksi[indeks];
+  console.log('\nRincian Transaksi yang Akan Dihapus:');
+  console.log(`- ID Transaksi   : ${target.id}`);
+  console.log(`- Nama Pembeli   : ${target.nama}`);
+  console.log(`- Kategori Tiket : ${target.kategori} (Fase: ${target.fase})`);
+  console.log(`- Total Bayar    : Rp ${target.total}`);
+
+  while (true) {
+    const konfirmasi: string = readlineSync
+      .question('Apakah Anda yakin ingin menghapus transaksi ini? (y/n): ')
+      .trim()
+      .toLowerCase();
+
+    if (konfirmasi === 'y') {
+      daftarTransaksi.splice(indeks, 1);
+      console.log(`\n[v] Transaksi ID ${idHapus} (${target.nama}) berhasil dihapus.`);
+      break;
+    } else if (konfirmasi === 'n') {
+      console.log('\n[Info] Penghapusan transaksi dibatalkan.');
+      break;
+    } else {
+      console.log('[!] Input tidak valid. Masukkan huruf "y" untuk Ya atau "n" untuk Batal.');
+    }
+  }
 }
+
 function cariTransaksi(): void {
   tampilkanBelumTersedia('Cari Transaksi (Search)', 6);
 }
