@@ -24,7 +24,7 @@
 
 | No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 2) |
 |---|---|---|---|---|---|
-| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-struktur-hitung-tiket` | Perancangan struktur data (`Kategori`, `Fase`, `Metode`, `interface TransaksiTiket`, array `daftarTransaksi`), implementasi fungsi bertipe & data awal (`hitungHargaTiket`, `hitungHargaKaos`, `tambahSeed`, `isiDataAwal`), manajemen *Pull Request* (`develop` $\rightarrow$ `main`), serta pembaruan `README.md`. |
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-struktur-hitung-tiket` | Perancangan struktur data (`Kategori`, `Fase`, `Metode`, `interface TransaksiTiket`, array `daftarTransaksi`), implementasi fungsi bertipe & data awal (`hitungHargaTiket`, `hitungHargaKaos`, `tambahSeed`, `isiDataAwal`), manajemen *Pull Request* (`develop` -> `main`), serta pembaruan `README.md`. |
 | 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-hitung-admin-total` | Perancangan dan pembuatan **Flowchart alur menu utama** (BAB II Gambar 2.1) serta implementasi fungsi bertipe untuk kalkulasi biaya admin, total bayar, validasi, dan statistik operator (`hitungBiayaAdmin`, `hitungTotalBayar`, `cekTotalValid`, `hitungPersenHemat`, `hitungRataRata`, `tentukanLoket`). |
 | 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-menu-utama` | Penyusunan dan pembaruan **draf laporan** di folder `docs/` (BAB I Sub-bab 1.3–1.5, Sub-bab 2.2, Tabel 3.1, Tabel Kontribusi 3.2), implementasi tampilan & *loop* menu utama (`tampilkanWelcome`, `tampilkanMenuUtama`, `mainMenu`), kerangka fungsi CRUD + Search, serta pengambilan **Screenshot No. 1**. |
 
@@ -34,7 +34,7 @@
 
 | No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 3) |
 |---|---|---|---|---|---|
-| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-create-transaksi` | Implementasi fitur utama `tambahTransaksi()` (input properti pesanan lengkap, kalkulasi biaya otomatis, penyimpanan objek baru ke `daftarTransaksi` menggunakan `.push()`, dan cetak struk transaksi), pengelolaan *Pull Request* ber-review (`develop` $\rightarrow$ `main`), serta pembaruan `README.md`. |
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-create-transaksi` | Implementasi fitur utama `tambahTransaksi()` (input properti pesanan lengkap, kalkulasi biaya otomatis, penyimpanan objek baru ke `daftarTransaksi` menggunakan `.push()`, dan cetak struk transaksi), pengelolaan *Pull Request* ber-review (`develop` -> `main`), serta pembaruan `README.md`. |
 | 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-validasi-input` | Implementasi modul validasi input dasar (`inputTeksWajib`, `inputAngkaRentang`, `cekIdDuplikat`, `inputIdUnik`) untuk menangani input kosong, bukan angka (`NaN`), nilai negatif, dan duplikasi ID, serta pembaruan langkah algoritma fitur Create pada **BAB I Sub-bab 1.5** laporan. |
 | 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-integrasi-create` | Integrasi fungsi validasi dan `tambahTransaksi()` ke dalam `mainMenu()`, pembersihan kode uji coba sementara di `src/index.ts`, pengujian skenario Create & validasi input untuk **Screenshot No. 2**, serta pembaruan **Tabel 3.1** dan **Tabel Kontribusi 3.2** pada draf laporan di `docs/`. |
 
@@ -44,9 +44,19 @@
 
 | No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 4) |
 |---|---|---|---|---|---|
-| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-read-semua` | Implementasi fitur `lihatSemuaTransaksi()` menggunakan perulangan (`for` / `forEach`) untuk menampilkan seluruh data `daftarTransaksi` dalam format tabel/daftar terminal yang rapi beserta penanganan kasus tepi apabila data kosong, manajemen *Pull Request* ber-review (`develop` $\rightarrow$ `main`), serta pembaruan `README.md`. |
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-read-semua` | Implementasi fitur `lihatSemuaTransaksi()` menggunakan perulangan (`for` / `forEach`) untuk menampilkan seluruh data `daftarTransaksi` dalam format tabel/daftar terminal yang rapi beserta penanganan kasus tepi apabila data kosong, manajemen *Pull Request* ber-review (`develop` -> `main`), serta pembaruan `README.md`. |
 | 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-read-detail` | Implementasi fitur `detailTransaksi()` menggunakan metode array `find()` / `findIndex()` untuk mencari dan menampilkan rincian lengkap 1 transaksi berdasarkan ID, penanganan kasus tepi apabila ID tidak ditemukan atau data kosong, serta pembaruan langkah algoritma fitur Read pada **BAB I Sub-bab 1.5** laporan. |
 | 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-integrasi-read` | Integrasi fungsi `lihatSemuaTransaksi()` dan `detailTransaksi()` ke dalam `mainMenu()`, pengujian skenario Read (data tampil rapi, kondisi data kosong, dan ID tidak ditemukan) untuk **Screenshot No. 3**, serta pembaruan **Tabel 3.1** (baris *loop* & `find`/`findIndex`) dan **Tabel Kontribusi 3.2** pada draf laporan di `docs/`. |
+
+---
+
+### 5. Progress 5 — Implementasi Fitur Update & Delete (Konfirmasi Y/N) (4 Desember 2026)
+
+| No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 5) |
+|---|---|---|---|---|---|
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-update-transaksi` | Implementasi fitur `ubahTransaksi()` menggunakan `.findIndex()` untuk mencari data berdasarkan ID, menampilkan nilai lama, memperbolehkan melewati kolom yang tidak diubah (Enter), memvalidasi input baru, menghitung ulang total bayar, serta mengelola *Pull Request* (`develop` -> `main`) dan `README.md`. |
+| 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-delete-transaksi` | Implementasi fitur `hapusTransaksi()` menggunakan `.findIndex()` dan `.splice()` untuk menghapus data berdasarkan ID dengan konfirmasi `(y/n)`, penanganan kasus tepi apabila data kosong atau ID tidak ditemukan, serta pembaruan langkah algoritma Update & Delete pada **BAB I Sub-bab 1.5** laporan. |
+| 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-integrasi-update-delete` | Integrasi dan verifikasi `ubahTransaksi()` serta `hapusTransaksi()` pada `mainMenu()`, pengujian skenario Update (melewati kolom kosong & ubah data) dan Delete (batal `n`, konfirmasi `y`, serta ID tidak ditemukan) untuk **Screenshot No. 4 & 5**, serta pembaruan **Tabel 3.1** (`findIndex` & `splice`) dan **Tabel Kontribusi 3.2**. |
 
 ---
 
