@@ -647,8 +647,6 @@ function hapusTransaksi(): void {
   }
 }
 
-function cariTransaksi(): void {
-  // Fungsi pembantu cek kecocokan kata kunci (case-insensitive) (return boolean)
 function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
   return teksSumber.toLowerCase().includes(kataKunci.trim().toLowerCase());
 }
@@ -717,7 +715,7 @@ function cariTransaksi(): void {
   console.log(`Jumlah Hasil Ditemukan: ${hasilPencarian.length} transaksi`);
   console.log('================================================================================');
 }
-}
+
 
 // Fungsi utama
 function mainMenu(): void {
