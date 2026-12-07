@@ -648,7 +648,35 @@ function hapusTransaksi(): void {
 }
 
 function cariTransaksi(): void {
-  tampilkanBelumTersedia('Cari Transaksi (Search)', 6);
+  // Fungsi pembantu cek kecocokan kata kunci (case-insensitive) (return boolean)
+function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
+  return teksSumber.toLowerCase().includes(kataKunci.trim().toLowerCase());
+}
+
+//Fitur Search
+function cariTransaksi(): void {
+  console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang tersimpan.');
+    return;
+  }
+
+  const kataKunci: string = readlineSync
+    .question('Masukkan kata kunci nama pembeli (tekan Enter untuk semua nama): ')
+    .trim();
+
+  const hasil: TransaksiTiket[] = daftarTransaksi.filter((item: TransaksiTiket) => {
+    return kataKunci === '' ? true : cocokKataKunci(item.nama, kataKunci);
+  });
+
+  if (hasil.length === 0) {
+    console.log(`[Info] Tidak ditemukan transaksi dengan kata kunci "${kataKunci}".`);
+    return;
+  }
+
+  console.log(`Ditemukan ${hasil.length} transaksi.`);
+}
 }
 
 // Fungsi utama: menu berulang sampai pengguna memilih keluar (void)
