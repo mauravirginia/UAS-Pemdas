@@ -487,7 +487,7 @@ function ubahTransaksi(): void {
   console.log(`- Total Bayar    : Rp ${dataLama.total}`);
   console.log('(Tekan Enter langsung pada kolom yang tidak ingin diubah)\n');
 
-  //ubah nama pembeli
+  
   const inputNamaBaru: string = readlineSync
     .question(`Nama Pembeli baru [${dataLama.nama}]: `)
     .trim();
