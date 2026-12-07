@@ -559,7 +559,7 @@ function ubahTransaksi(): void {
     }
   }
 
-  //opisional klo mau ubah metode pembayaran
+  
   let metodeBaru: Metode = dataLama.metode;
   while (true) {
     const inputMet: string = readlineSync
@@ -581,7 +581,7 @@ function ubahTransaksi(): void {
     }
   }
 
-  //hitung ulang komponen biaya
+  
   const hargaTiketBaru: number = hitungHargaTiket(kategoriBaru, faseBaru);
   const hargaKaosBaru: number = hitungHargaKaos(kategoriBaru, faseBaru, beliKaosBaru);
   const biayaAdminBaru: number = hitungBiayaAdmin(metodeBaru);
@@ -702,3 +702,4 @@ function mainMenu(): void {
 }
 
 mainMenu();
+
