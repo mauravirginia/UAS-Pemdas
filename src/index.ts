@@ -361,7 +361,7 @@ function tambahTransaksi(): void {
   console.log('==========================================');
 }
 
-// ===== BLOK 4: MENU UTAMA & LOOP (Kevin) =====
+
 function tampilkanWelcome(): void {
   console.log('==========================================');
   console.log('   SELAMAT DATANG DI KASIR TIKET KONSER   ');
@@ -369,7 +369,7 @@ function tampilkanWelcome(): void {
   console.log('==========================================');
 }
 
-//fitur menu utama
+
 function tampilkanMenuUtama(): void {
   console.log('\n================ MENU UTAMA ==============');
   console.log('1. Tambah Transaksi   (Create)');
