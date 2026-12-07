@@ -515,7 +515,7 @@ function ubahTransaksi(): void {
     }
   }
 
-  // ubah fase+kaos khusus vip
+  
   let faseBaru: Fase = '-';
   let beliKaosBaru: boolean = false;
 
@@ -604,7 +604,7 @@ function ubahTransaksi(): void {
   console.log(`Total Bayar Terbaru: Rp ${totalBaru}`);
 }
 
-//fitur delete
+
 function hapusTransaksi(): void {
   console.log('\n--- HAPUS / BATALKAN TRANSAKSI (DELETE) ---');
 
@@ -651,7 +651,7 @@ function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
   return teksSumber.toLowerCase().includes(kataKunci.trim().toLowerCase());
 }
 
-//Fitur Search
+
 function cariTransaksi(): void {
   console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
 
