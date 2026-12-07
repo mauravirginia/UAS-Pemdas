@@ -717,7 +717,7 @@ function cariTransaksi(): void {
 }
 
 
-// Fungsi utama
+
 function mainMenu(): void {
   isiDataAwal();
   tampilkanWelcome();
