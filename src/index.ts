@@ -487,7 +487,7 @@ function ubahTransaksi(): void {
   console.log(`- Total Bayar    : Rp ${dataLama.total}`);
   console.log('(Tekan Enter langsung pada kolom yang tidak ingin diubah)\n');
 
-  //ubah nama pembeli
+  
   const inputNamaBaru: string = readlineSync
     .question(`Nama Pembeli baru [${dataLama.nama}]: `)
     .trim();
@@ -515,7 +515,7 @@ function ubahTransaksi(): void {
     }
   }
 
-  // ubah fase+kaos khusus vip
+  
   let faseBaru: Fase = '-';
   let beliKaosBaru: boolean = false;
 
@@ -604,7 +604,7 @@ function ubahTransaksi(): void {
   console.log(`Total Bayar Terbaru: Rp ${totalBaru}`);
 }
 
-//fitur delete
+
 function hapusTransaksi(): void {
   console.log('\n--- HAPUS / BATALKAN TRANSAKSI (DELETE) ---');
 
@@ -647,13 +647,77 @@ function hapusTransaksi(): void {
   }
 }
 
+
+function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
+  return teksSumber.toLowerCase().includes(kataKunci.trim().toLowerCase());
+}
+
 function cariTransaksi(): void {
-  tampilkanBelumTersedia('Cari Transaksi (Search)', 6);
+  console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
+
+  if (daftarTransaksi.length === 0) {
+    console.log('[Info] Belum ada data transaksi yang tersimpan.');
+    return;
+  }
+
+  const kataKunci: string = readlineSync
+    .question('Masukkan kata kunci nama pembeli (tekan Enter untuk semua nama): ')
+    .trim();
+
+  console.log('\nFilter Kategori Tiket:');
+  console.log('0. Semua Kategori');
+  console.log('1. VIP');
+  console.log('2. CAT 1');
+  console.log('3. Festival');
+  const pilFilter: number = inputAngkaRentang('Pilih filter kategori (0-3): ', 0, 3);
+
+  let filterKategori: string = 'Semua';
+  if (pilFilter === 1) {
+    filterKategori = 'VIP';
+  } else if (pilFilter === 2) {
+    filterKategori = 'CAT 1';
+  } else if (pilFilter === 3) {
+    filterKategori = 'Festival';
+  }
+
+  const hasilPencarian: TransaksiTiket[] = daftarTransaksi.filter((item: TransaksiTiket) => {
+    const cocokNama: boolean =
+      kataKunci === '' ? true : cocokKataKunci(item.nama, kataKunci);
+    const cocokKategori: boolean =
+      filterKategori === 'Semua' ? true : item.kategori === filterKategori;
+    return cocokNama && cocokKategori;
+  });
+
+  console.log('\n================================================================================');
+  console.log(`HASIL PENCARIAN (Kata Kunci: "${kataKunci || '-'}", Kategori: ${filterKategori})`);
+  console.log('================================================================================');
+
+  if (hasilPencarian.length === 0) {
+    console.log('[Info] Data transaksi yang sesuai dengan kriteria pencarian tidak ditemukan.');
+    console.log('================================================================================');
+    return;
+  }
+
+  console.log('ID | Nama Pembeli       | Kategori | Fase    | Kaos  | Metode        | Total');
+  console.log('--------------------------------------------------------------------------------');
+
+  hasilPencarian.forEach((t: TransaksiTiket) => {
+    const idStr: string = String(t.id).padEnd(2, ' ');
+    const namaStr: string = t.nama.padEnd(18, ' ');
+    const katStr: string = t.kategori.padEnd(8, ' ');
+    const faseStr: string = t.fase.padEnd(7, ' ');
+    const kaosStr: string = (t.beliKaos ? 'Ya' : 'Tidak').padEnd(5, ' ');
+    const metStr: string = t.metode.padEnd(13, ' ');
+    console.log(`${idStr} | ${namaStr} | ${katStr} | ${faseStr} | ${kaosStr} | ${metStr} | Rp ${t.total}`);
+  });
+
+  console.log('--------------------------------------------------------------------------------');
+  console.log(`Jumlah Hasil Ditemukan: ${hasilPencarian.length} transaksi`);
+  console.log('================================================================================');
 }
 
 
 
-// Fungsi utama: menu berulang sampai pengguna memilih keluar (void)
 function mainMenu(): void {
   isiDataAwal();
   tampilkanWelcome();
@@ -703,3 +767,4 @@ function mainMenu(): void {
 
 mainMenu();
 
+ 
