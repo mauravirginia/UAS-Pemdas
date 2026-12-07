@@ -60,15 +60,6 @@
 
 ---
 
-### 6. Progress 6 — Implementasi Fitur Search & Kelengkapan Materi (7 Desember 2026)
-
-| No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 6) |
-|---|---|---|---|---|---|
-| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-search-kata-kunci` | Implementasi fungsi pembantu pencocokan kata kunci *case-insensitive* (`cocokKataKunci()`) dan kerangka awal `cariTransaksi()` menggunakan `.filter()`, manajemen *Pull Request* ber-review (`develop` -> `main`), serta pembaruan tabel kontribusi pada `README.md`. |
-| 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-search-filter` | Melengkapi `cariTransaksi()` dengan filter tambahan berdasarkan kategori tiket (`VIP`, `CAT 1`, `Festival`, atau Semua Kategori), tampilan tabel hasil pencarian beserta jumlah data ditemukan, pesan khusus apabila hasil nihil, serta pembaruan langkah algoritma fitur Search pada **BAB I Sub-bab 1.5** laporan. |
-| 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-integrasi-search` | Integrasi dan verifikasi penuh fitur Search di `mainMenu()`, pemeriksaan kelengkapan seluruh syarat Materi UTS & Baru di `src/index.ts`, pengujian skenario Search (kata kunci + filter kategori & hasil nihil) untuk **Screenshot No. 6**, serta pelengkapan seluruh baris **Tabel 3.1** dan sinkronisasi **Tabel 3.2** laporan. |
-
-
 ## B. Proposal & Analisis Awal
 
 ### 1. Tema & Deskripsi Masalah
