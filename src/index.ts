@@ -361,7 +361,7 @@ function tambahTransaksi(): void {
   console.log('==========================================');
 }
 
-// ===== BLOK 4: MENU UTAMA & LOOP (Kevin) =====
+
 function tampilkanWelcome(): void {
   console.log('==========================================');
   console.log('   SELAMAT DATANG DI KASIR TIKET KONSER   ');
@@ -369,7 +369,7 @@ function tampilkanWelcome(): void {
   console.log('==========================================');
 }
 
-//fitur menu utama
+
 function tampilkanMenuUtama(): void {
   console.log('\n================ MENU UTAMA ==============');
   console.log('1. Tambah Transaksi   (Create)');
@@ -647,10 +647,10 @@ function hapusTransaksi(): void {
   }
 }
 
+
 function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
   return teksSumber.toLowerCase().includes(kataKunci.trim().toLowerCase());
 }
-
 
 function cariTransaksi(): void {
   console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
