@@ -652,7 +652,7 @@ function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
 }
 
 //Fitur Search
-function cariTransaksi(): void 
+function cariTransaksi(): void {
   console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
 
   if (daftarTransaksi.length === 0) {
