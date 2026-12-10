@@ -310,7 +310,7 @@ function tambahTransaksi(): void {
   let metode: Metode = 'Transfer Bank';
   if (pilMetode === 2) {
     metode = 'E-Wallet';
-  } else if (pilMetode === 3) 
+  } else if (pilMetode === 3) {
     metode = 'Kartu Kredit';
   }
 
