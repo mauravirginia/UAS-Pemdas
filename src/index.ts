@@ -268,7 +268,7 @@ function tambahTransaksi(): void {
   let kategori: Kategori = 'Festival';
   if (pilKategori === 1) {
     kategori = 'VIP';
-  } else if (pilKategori === 2) 
+  } else if (pilKategori === 2) {
     kategori = 'CAT 1';
   }
 
@@ -310,7 +310,7 @@ function tambahTransaksi(): void {
   let metode: Metode = 'Transfer Bank';
   if (pilMetode === 2) {
     metode = 'E-Wallet';
-  } else if (pilMetode === 3) {
+  } else if (pilMetode === 3) 
     metode = 'Kartu Kredit';
   }
 
@@ -652,7 +652,7 @@ function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
 }
 
 //Fitur Search
-function cariTransaksi(): void {
+function cariTransaksi(): void 
   console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
 
   if (daftarTransaksi.length === 0) {
