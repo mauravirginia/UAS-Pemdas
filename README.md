@@ -118,8 +118,9 @@ interface TransaksiTiket {
   hargaKaos: number;   
   biayaAdmin: number;  
   total: number;       
-}
+}```
 
+```
 ### 2. Daftar Fitur & Arsitektur Fungsi (`src/index.ts`)
 
 | No. | Menu / Modul | Nama Fungsi | Deskripsi Fungsionalitas |
@@ -140,8 +141,9 @@ interface TransaksiTiket {
    Pastikan **Node.js** dan **npm** sudah terinstal di perangkat.
 2. **Clone Repository**  
    ```bash
-   git clone [https://github.com/mauravirginia/UAS-Pemdas.git](https://github.com/mauravirginia/UAS-Pemdas.git)
+   git clone https://github.com/mauravirginia/UAS-Pemdas.git
    cd UAS-Pemdas
+  ```
 
 ---
 
