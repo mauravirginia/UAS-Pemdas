@@ -60,6 +60,26 @@
 
 ---
 
+### 6. Progress 6 — Implementasi Fitur Search & Kelengkapan Materi (7 Desember 2026)
+
+| No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 6) |
+|---|---|---|---|---|---|
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `fitur-read-search` | Implementasi fungsi pembantu pencocokan kata kunci *case-insensitive* (`cocokKataKunci()`), perapian struktur komentar dan deklarasi pada `src/index.ts`, pengelolaan *Pull Request* (`develop` -> `main`), serta pembaruan `README.md` dan draf laporan di `docs/`. |
+| 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `fitur-search-filter` | Implementasi penyaringan data dengan `.filter()` berdasarkan kombinasi kata kunci nama dan filter kategori tiket (`VIP`, `CAT 1`, `Festival`, atau semua kategori) serta penampilan tabel hasil dengan `.forEach()` dan jumlah data ditemukan pada `cariTransaksi()`, serta pembaruan langkah algoritma Search pada **BAB I Sub-bab 1.5** laporan. |
+| 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `fitur-integrasi-search` | Integrasi dan verifikasi fitur `cariTransaksi()` pada menu utama (`Menu 6`), pengujian skenario Search (kata kunci huruf kecil + filter kategori serta hasil tidak ditemukan) untuk **Screenshot No. 6**, serta pelengkapan seluruh baris **Tabel 3.1** dan sinkronisasi **Tabel 3.2**. |
+
+---
+
+### 7. Progress 7 — Finalisasi Code Freeze, Revisi Flowchart, & Pengumpulan Akhir (10–11 Desember 2026)
+
+| No. | Nama Anggota | NIM | Akun GitHub | Branch Kerja | Tugas dan Tanggung Jawab (Progress 7) |
+|---|---|---|---|---|---|
+| 1 | Maura Virginia Alfareza | `263140701111001` | `@mauravirginia` | `main` (*Code Freeze*) | Melakukan perbaikan akhir dan melengkapi komentar Bahasa Indonesia di `src/index.ts`, memperbarui dokumentasi final `README.md` (instalasi, daftar fitur, tabel progress 6–7, & screenshot), serta menyiapkan arsip cadangan `.zip` tanpa `node_modules`. |
+| 2 | Trinanda Grace Tampubolon | `263140700111046` | `@trinandagrace` | `main` (*Code Freeze*) | Melakukan sinkronisasi perubahan terbaru (`git pull` & review PR) dari repository, merevisi **Flowchart Alur Menu Utama** pada **BAB II** menggunakan struktur percabangan `switch` bertingkat sesuai standar, serta memfinalisasi **BAB I (Sub-bab 1.1–1.5)** pada laporan akhir. |
+| 3 | Jon Kevin Prayoga Purba | `263140700111040` | `@KevinnPrayogga7` | `main` (*Code Freeze*) | Melakukan sinkronisasi repository lokal (`git pull`), menjalankan pengujian akhir (*end-to-end testing*) setelah pembaruan kode, mengambil **Screenshot No. 7** (*Commits & Insights > Contributors* GitHub), serta memfinalisasi format laporan `UAS_T1B_Kelompok-8.docx`. |
+
+---
+
 ## B. Proposal & Analisis Awal
 
 ### 1. Tema & Deskripsi Masalah
@@ -88,14 +108,49 @@ type Fase = 'Presale' | 'Normal' | '-';
 type Metode = 'Transfer Bank' | 'E-Wallet' | 'Kartu Kredit';
 
 interface TransaksiTiket {
-  id: number;          // Kode unik transaksi otomatis (contoh: 1, 2, 3)
-  nama: string;        // Nama lengkap pembeli tiket
-  kategori: Kategori;  // "VIP" | "CAT 1" | "Festival"
-  fase: Fase;          // "Presale" | "Normal" | "-"
-  beliKaos: boolean;   // true jika membeli kaos official, false jika tidak
-  metode: Metode;      // "Transfer Bank" | "E-Wallet" | "Kartu Kredit"
-  hargaTiket: number;  // Harga dasar tiket sesuai kategori & fase
-  hargaKaos: number;   // Harga kaos official (khusus pembeli VIP)
-  biayaAdmin: number;  // Biaya admin sesuai metode pembayaran
-  total: number;       // Akumulasi (hargaTiket + hargaKaos + biayaAdmin)
+  id: number;          
+  nama: string;        
+  kategori: Kategori;  
+  fase: Fase;          
+  beliKaos: boolean;   
+  metode: Metode;      
+  hargaTiket: number;  
+  hargaKaos: number;   
+  biayaAdmin: number;  
+  total: number;       
 }
+
+### 2. Daftar Fitur & Arsitektur Fungsi (`src/index.ts`)
+
+| No. | Menu / Modul | Nama Fungsi | Deskripsi Fungsionalitas |
+|---|---|---|---|
+| 1 | **Tambah Transaksi (`Create`)** | `tambahTransaksi()` | Memvalidasi ID unik dan nama pembeli, memilih kategori/fase/kaos/metode bayar, menghitung total biaya otomatis, menyimpan objek baru dengan `.push()`, dan mencetak struk beserta nomor loket (`Loket 1–3`). |
+| 2 | **Lihat Semua Data (`Read`)** | `lihatSemuaTransaksi()` | Menampilkan seluruh isi `daftarTransaksi` dalam bentuk tabel ringkas beserta total transaksi dan rata-rata nominal pembelian (`hitungRataRata()`). |
+| 3 | **Detail Transaksi (`Read by ID`)** | `detailTransaksi()` | Mencari transaksi berdasarkan ID menggunakan `.find()` dan menampilkan struk rincian lengkap. |
+| 4 | **Ubah Transaksi (`Update`)** | `ubahTransaksi()` | Mencari transaksi dengan `.findIndex()`, memperbarui data (mendukung *skip* kolom dengan `Enter`), menghitung ulang biaya, dan menyimpan perubahan. |
+| 5 | **Hapus Transaksi (`Delete`)** | `hapusTransaksi()` | Mencari transaksi dengan `.findIndex()`, meminta konfirmasi `(y/n)`, dan menghapus data menggunakan `.splice()`. |
+| 6 | **Cari Transaksi (`Search`)** | `cariTransaksi()` | Menyaring data menggunakan `.filter()` berdasarkan kata kunci nama pembeli (*case-insensitive*) dan filter kategori tiket. |
+| 0 | **Menu Utama & Keluar** | `mainMenu()` | Menginisialisasi 5 data awal (`isiDataAwal()`), menampilkan banner & menu utama dalam perulangan `do...while`, serta mengevaluasi pilihan dengan `switch`. |
+
+---
+
+## D. Cara Instalasi dan Menjalankan Program
+
+1. **Pastikan Prasyarat Terpasang**  
+   Pastikan **Node.js** dan **npm** sudah terinstal di perangkat.
+2. **Clone Repository**  
+   ```bash
+   git clone [https://github.com/mauravirginia/UAS-Pemdas.git](https://github.com/mauravirginia/UAS-Pemdas.git)
+   cd UAS-Pemdas
+
+## E. Dokumentasi Screenshot Program & Repository
+
+| No. | Skenario Pengujian | Tampilan Screenshot |
+|---|---|---|
+| 1 | Welcome Banner & Menu Utama | ![Screenshot 1 - Menu Utama](./docs/screenshot1.png) |
+| 2 | Tambah Transaksi (`Create`) & Validasi Input | ![Screenshot 2 - Create](./docs/screenshot2.png) |
+| 3 | Lihat Semua Data & Detail Transaksi (`Read`) | ![Screenshot 3 - Read](./docs/screenshot3.png) |
+| 4 | Ubah Data Transaksi (`Update`) | ![Screenshot 4 - Update](./docs/screenshot4.png) |
+| 5 | Hapus Data Transaksi dengan Konfirmasi (`Delete`) | ![Screenshot 5 - Delete](./docs/screenshot5.png) |
+| 6 | Cari & Filter Transaksi (`Search`) | ![Screenshot 6 - Search](./docs/screenshot6.png) |
+| 7 | Riwayat *Commits* & *Insights > Contributors* GitHub | ![Screenshot 7 - Contributors](./docs/screenshot7.png) |
