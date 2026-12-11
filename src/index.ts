@@ -246,6 +246,7 @@ function tambahTransaksi(): void {
   if (pilKategori === 1) {
     kategori = 'VIP';
   } else if (pilKategori === 2){ 
+  } else if (pilKategori === 2) {
     kategori = 'CAT 1';
   }
 
