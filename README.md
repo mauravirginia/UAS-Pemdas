@@ -143,14 +143,38 @@ interface TransaksiTiket {
    git clone [https://github.com/mauravirginia/UAS-Pemdas.git](https://github.com/mauravirginia/UAS-Pemdas.git)
    cd UAS-Pemdas
 
+---
+
 ## E. Dokumentasi Screenshot Program & Repository
 
-| No. | Skenario Pengujian | Tampilan Screenshot |
-|---|---|---|
-| 1 | Welcome Banner & Menu Utama | ![Screenshot 1 - Menu Utama](./docs/screenshot1.png) |
-| 2 | Tambah Transaksi (`Create`) & Validasi Input | ![Screenshot 2 - Create](./docs/screenshot2.png) |
-| 3 | Lihat Semua Data & Detail Transaksi (`Read`) | ![Screenshot 3 - Read](./docs/screenshot3.png) |
-| 4 | Ubah Data Transaksi (`Update`) | ![Screenshot 4 - Update](./docs/screenshot4.png) |
-| 5 | Hapus Data Transaksi dengan Konfirmasi (`Delete`) | ![Screenshot 5 - Delete](./docs/screenshot5.png) |
-| 6 | Cari & Filter Transaksi (`Search`) | ![Screenshot 6 - Search](./docs/screenshot6.png) |
-| 7 | Riwayat *Commits* & *Insights > Contributors* GitHub | ![Screenshot 7 - Contributors](./docs/screenshot7.png) |
+### 1. Welcome Banner & Menu Utama
+<img src="./docs/screenshot1.png" alt="Screenshot 1 - Menu Utama" width="750"/>
+
+### 2. Tambah Transaksi (`Create`) & Validasi Input
+<img src="./docs/screenshot2.png" alt="Screenshot 2 - Create" width="750"/>
+<img src="./docs/screenshot2.1.png" alt="Screenshot 2.1 - Create" width="750"/>
+
+### 3. Lihat Semua Data & Detail Transaksi (`Read`)
+<img src="./docs/screenshot3.png" alt="Screenshot 3 - Read" width="750"/>
+<img src="./docs/screenshot3.1.png" alt="Screenshot 3.1 - Read" width="750"/>
+<img src="./docs/screenshot3.2.png" alt="Screenshot 3.2 - Read" width="750"/>
+
+### 4. Ubah Data Transaksi (`Update`)
+<img src="./docs/screenshot4.png" alt="Screenshot 4 - Update" width="750"/>
+<img src="./docs/screenshot4.1.png" alt="Screenshot 4.1 - Update" width="750"/>
+<img src="./docs/screenshot4.2.png" alt="Screenshot 4.2 - Update" width="750"/>
+<img src="./docs/screenshot4.3.png" alt="Screenshot 4.3 - Update" width="750"/>
+<img src="./docs/screenshot4.4.png" alt="Screenshot 4.4 - Update" width="750"/>
+
+### 5. Hapus Data Transaksi dengan Konfirmasi (`Delete`)
+<img src="./docs/screenshot5.png" alt="Screenshot 5 - Delete" width="750"/>
+<img src="./docs/screenshot5.1.png" alt="Screenshot 5.1 - Delete" width="750"/>
+<img src="./docs/screenshot5.2.png" alt="Screenshot 5.2 - Delete" width="750"/>
+
+### 6. Cari & Filter Transaksi (`Search`)
+<img src="./docs/screenshot6.png" alt="Screenshot 6 - Search" width="750"/>
+<img src="./docs/screenshot6.png" alt="Screenshot 6.1 - Search" width="750"/>
+
+### 7. Riwayat *Commits* & *Insights > Contributors* GitHub
+<img src="./docs/screenshot7.png" alt="Screenshot 7 - Commit" width="750"/>
+<img src="./docs/screenshot7.png" alt="Screenshot 7.1 - Contributors" width="750"/>
