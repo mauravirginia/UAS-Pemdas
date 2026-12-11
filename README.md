@@ -143,7 +143,6 @@ interface TransaksiTiket {
    ```bash
    git clone https://github.com/mauravirginia/UAS-Pemdas.git
    cd UAS-Pemdas
-  ```
 
 ---
 
