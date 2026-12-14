@@ -1,10 +1,11 @@
 import readlineSync from 'readline-sync';
 
+// Definisi tipe data pilihan biar input tidak sembarangan
 type Kategori = 'VIP' | 'CAT 1' | 'Festival';
 type Fase = 'Presale' | 'Normal' | '-';
-
 type Metode = 'Transfer Bank' | 'E-Wallet' | 'Kartu Kredit';
 
+// Cetakan struktur data untuk setiap transaksi tiket
 interface TransaksiTiket {
   id: number;
   nama: string;
@@ -18,11 +19,14 @@ interface TransaksiTiket {
   total: number;
 }
 
+// Array utama penampung seluruh data transaksi selama program jalan
 const daftarTransaksi: TransaksiTiket[] = [];
 const NAMA_FESTIVAL: string = 'Festival Musik Nikmati Suara';
 
+// Penghitung otomatis untuk saran ID berikutnya
 let idBerikutnya: number = 1;
 
+// Hitung harga tiket dasar sesuai kategori dan fase penjualan
 function hitungHargaTiket(kategori: Kategori, fase: Fase): number {
   let harga: number = 0;
   switch (kategori) {
@@ -46,6 +50,7 @@ function hitungHargaTiket(kategori: Kategori, fase: Fase): number {
   return harga;
 }
 
+// Hitung harga kaos official (khusus VIP dapat harga promo kalau Presale)
 function hitungHargaKaos(kategori: Kategori, fase: Fase, beliKaos: boolean): number {
   let harga: number = 0;
   switch (kategori) {
@@ -71,6 +76,7 @@ function hitungHargaKaos(kategori: Kategori, fase: Fase, beliKaos: boolean): num
   return harga;
 }
 
+// Fungsi bantu untuk memasukkan data awal (seed) ke dalam array
 function tambahSeed(
   nama: string,
   kategori: Kategori,
@@ -101,6 +107,7 @@ function tambahSeed(
   idBerikutnya += 1;
 }
 
+// Mengisi 5 data dummy saat program pertama kali dijalankan
 function isiDataAwal(): void {
   tambahSeed('Andi Saputra', 'VIP', 'Presale', true, 'Transfer Bank', 5000);
   tambahSeed('Budi Santoso', 'CAT 1', '-', false, 'E-Wallet', 2000);
@@ -109,6 +116,7 @@ function isiDataAwal(): void {
   tambahSeed('Eko Prasetyo', 'VIP', 'Normal', false, 'Transfer Bank', 5000);
 }
 
+// Menentukan biaya admin berdasarkan metode pembayaran yang dipilih
 function hitungBiayaAdmin(metode: Metode): number {
   let biaya: number = 0;
   switch (metode) {
@@ -128,6 +136,7 @@ function hitungBiayaAdmin(metode: Metode): number {
   return biaya;
 }
 
+// Menjumlahkan harga tiket, kaos, dan biaya admin menjadi total bayar
 function hitungTotalBayar(hargaTiket: number, hargaKaos: number, biayaAdmin: number): number {
   let total: number = 0;
   if (hargaTiket > 0 && biayaAdmin >= 0) {
@@ -138,11 +147,13 @@ function hitungTotalBayar(hargaTiket: number, hargaKaos: number, biayaAdmin: num
   return total;
 }
 
+// Memastikan total bayar valid (tidak nol dan tidak negatif)
 function cekTotalValid(total: number, hargaTiket: number): boolean {
   const tidakValid: boolean = total < 0 || hargaTiket <= 0;
   return !tidakValid && total !== 0;
 }
 
+// Menghitung persentase selisih hemat tiket VIP Presale dibanding Normal
 function hitungPersenHemat(): number {
   const hargaNormal: number = hitungHargaTiket('VIP', 'Normal');
   const hargaPresale: number = hitungHargaTiket('VIP', 'Presale');
@@ -153,6 +164,7 @@ function hitungPersenHemat(): number {
   return hasil;
 }
 
+// Menghitung rata-rata nominal transaksi dari seluruh data yang tersimpan
 function hitungRataRata(data: TransaksiTiket[]): number {
   if (data.length === 0) {
     return 0;
@@ -164,10 +176,12 @@ function hitungRataRata(data: TransaksiTiket[]): number {
   return Math.round(jumlah / data.length);
 }
 
+// Membagi nomor loket layanan (1-3) menggunakan sisa bagi (modulo) ID
 function tentukanLoket(id: number): number {
   return (id % 3) + 1;
 }
 
+// Validasi input teks supaya user tidak mengosongkan isian
 function inputTeksWajib(pertanyaan: string): string {
   while (true) {
     const nilai: string = readlineSync.question(pertanyaan).trim();
@@ -179,6 +193,7 @@ function inputTeksWajib(pertanyaan: string): string {
   }
 }
 
+// Validasi input angka bulat sesuai rentang min-max yang ditentukan
 function inputAngkaRentang(pertanyaan: string, min: number, max: number): number {
   while (true) {
     const teks: string = readlineSync.question(pertanyaan).trim();
@@ -199,6 +214,7 @@ function inputAngkaRentang(pertanyaan: string, min: number, max: number): number
   }
 }
 
+// Mengecek apakah nomor ID sudah pernah dipakai di daftarTransaksi
 function cekIdDuplikat(idCek: number): boolean {
   for (const item of daftarTransaksi) {
     if (item.id === idCek) {
@@ -208,6 +224,7 @@ function cekIdDuplikat(idCek: number): boolean {
   return false;
 }
 
+// Meminta input ID baru yang positif dan belum terdaftar
 function inputIdUnik(): number {
   while (true) {
     const teks: string = readlineSync.question(
@@ -230,6 +247,7 @@ function inputIdUnik(): number {
   }
 }
 
+// Fitur 1 (Create): Tambah pemesanan tiket baru dan cetak struk
 function tambahTransaksi(): void {
   console.log('\n--- TAMBAH TRANSAKSI PEMESANAN TIKET ---');
 
@@ -252,6 +270,7 @@ function tambahTransaksi(): void {
   let fase: Fase = '-';
   let beliKaos: boolean = false;
 
+  // Opsi fase penjualan dan kaos official hanya muncul kalau kategori VIP
   if (kategori === 'VIP') {
     console.log('\nPilih Fase Penjualan VIP:');
     console.log('1. Presale (Tiket Rp 1.500.000, Kaos Rp 150.000)');
@@ -289,6 +308,7 @@ function tambahTransaksi(): void {
     metode = 'Kartu Kredit';
   }
 
+  // Hitung rincian biaya otomatis
   const hargaTiket: number = hitungHargaTiket(kategori, fase);
   const hargaKaos: number = hitungHargaKaos(kategori, fase, beliKaos);
   const biayaAdmin: number = hitungBiayaAdmin(metode);
@@ -299,7 +319,7 @@ function tambahTransaksi(): void {
     return;
   }
 
-
+  // Simpan objek transaksi baru ke array daftarTransaksi
   const transaksiBaru: TransaksiTiket = {
     id: idBaru,
     nama: namaPembeli,
@@ -314,6 +334,7 @@ function tambahTransaksi(): void {
   };
   daftarTransaksi.push(transaksiBaru);
 
+  // Perbarui saran ID berikutnya supaya tetap urut di atas ID terbesar
   if (idBaru >= idBerikutnya) {
     idBerikutnya = idBaru + 1;
   }
@@ -335,7 +356,7 @@ function tambahTransaksi(): void {
   console.log('==========================================');
 }
 
-
+// Menampilkan banner judul aplikasi saat pertama kali dibuka
 function tampilkanWelcome(): void {
   console.log('==========================================');
   console.log('   SELAMAT DATANG DI KASIR TIKET KONSER   ');
@@ -343,7 +364,7 @@ function tampilkanWelcome(): void {
   console.log('==========================================');
 }
 
-
+// Menampilkan pilihan menu utama beserta jumlah data transaksi saat ini
 function tampilkanMenuUtama(): void {
   console.log('\n================ MENU UTAMA ==============');
   console.log('1. Tambah Transaksi   (Create)');
@@ -362,10 +383,7 @@ function tampilkanMenuUtama(): void {
   }
 }
 
-function tampilkanBelumTersedia(namaFitur: string, progress: number): void {
-  console.log(`\n[Info] Fitur ${namaFitur} akan dikerjakan pada Progress ${progress}.`);
-}
-
+// Fitur 2 (Read All): Menampilkan semua data transaksi dalam bentuk tabel
 function lihatSemuaTransaksi(): void {
   console.log('\n================================================================================');
   console.log('                      DAFTAR SELURUH TRANSAKSI TIKET KONSER                     ');
@@ -380,6 +398,7 @@ function lihatSemuaTransaksi(): void {
   console.log('ID | Nama Pembeli       | Kategori | Fase    | Kaos  | Metode        | Total');
   console.log('--------------------------------------------------------------------------------');
 
+  // Iterasi seluruh array untuk mencetak tiap baris tabel
   for (let i = 0; i < daftarTransaksi.length; i++) {
     const t: TransaksiTiket = daftarTransaksi[i];
     const idStr: string = String(t.id).padEnd(2, ' ');
@@ -396,6 +415,7 @@ function lihatSemuaTransaksi(): void {
   console.log('================================================================================');
 }
 
+// Fitur 3 (Read by ID): Mencari dan menampilkan struk detail satu transaksi
 function detailTransaksi(): void {
   console.log('\n--- DETAIL TRANSAKSI PEMESANAN TIKET ---');
 
@@ -406,6 +426,7 @@ function detailTransaksi(): void {
 
   const idCari: number = inputAngkaRentang('Masukkan ID Transaksi yang dicari: ', 1, 999999);
 
+  // Cari objek transaksi yang ID-nya cocok menggunakan .find()
   const transaksiDitemukan: TransaksiTiket | undefined = daftarTransaksi.find(
     (item: TransaksiTiket) => item.id === idCari
   );
@@ -413,8 +434,7 @@ function detailTransaksi(): void {
   if (!transaksiDitemukan) {
     console.log(`[!] Transaksi dengan ID ${idCari} tidak ditemukan.`);
     return;
-  } 
-  
+  }
 
   console.log('\n==========================================');
   console.log(`      DETAIL TRANSAKSI (ID: ${transaksiDitemukan.id})           `);
@@ -434,6 +454,7 @@ function detailTransaksi(): void {
   console.log('==========================================');
 }
 
+// Fitur 4 (Update): Mengubah data transaksi berdasarkan ID dan hitung ulang total
 function ubahTransaksi(): void {
   console.log('\n--- UBAH DATA TRANSAKSI (UPDATE) ---');
 
@@ -443,6 +464,7 @@ function ubahTransaksi(): void {
   }
 
   const idUbah: number = inputAngkaRentang('Masukkan ID Transaksi yang akan diubah: ', 1, 999999);
+  // Cari posisi indeks data di dalam array
   const indeks: number = daftarTransaksi.findIndex((item: TransaksiTiket) => item.id === idUbah);
 
   if (indeks === -1) {
@@ -459,7 +481,7 @@ function ubahTransaksi(): void {
   console.log(`- Total Bayar    : Rp ${dataLama.total}`);
   console.log('(Tekan Enter langsung pada kolom yang tidak ingin diubah)\n');
 
-  
+  // Jika input kosong (Enter), tetap pakai data lama
   const inputNamaBaru: string = readlineSync
     .question(`Nama Pembeli baru [${dataLama.nama}]: `)
     .trim();
@@ -486,7 +508,6 @@ function ubahTransaksi(): void {
     }
   }
 
-  
   let faseBaru: Fase = '-';
   let beliKaosBaru: boolean = false;
 
@@ -530,7 +551,6 @@ function ubahTransaksi(): void {
     }
   }
 
-  
   let metodeBaru: Metode = dataLama.metode;
   while (true) {
     const inputMet: string = readlineSync
@@ -552,7 +572,7 @@ function ubahTransaksi(): void {
     }
   }
 
-  
+  // Hitung ulang harga komponen setelah perubahan dan timpa data pada indeks terkait
   const hargaTiketBaru: number = hitungHargaTiket(kategoriBaru, faseBaru);
   const hargaKaosBaru: number = hitungHargaKaos(kategoriBaru, faseBaru, beliKaosBaru);
   const biayaAdminBaru: number = hitungBiayaAdmin(metodeBaru);
@@ -575,7 +595,7 @@ function ubahTransaksi(): void {
   console.log(`Total Bayar Terbaru: Rp ${totalBaru}`);
 }
 
-
+// Fitur 5 (Delete): Menghapus transaksi berdasarkan ID dengan konfirmasi y/n
 function hapusTransaksi(): void {
   console.log('\n--- HAPUS / BATALKAN TRANSAKSI (DELETE) ---');
 
@@ -606,6 +626,7 @@ function hapusTransaksi(): void {
       .toLowerCase();
 
     if (konfirmasi === 'y') {
+      // Hapus 1 elemen pada posisi indeks menggunakan .splice()
       daftarTransaksi.splice(indeks, 1);
       console.log(`\n[v] Transaksi ID ${idHapus} (${target.nama}) berhasil dihapus.`);
       break;
@@ -618,11 +639,12 @@ function hapusTransaksi(): void {
   }
 }
 
-
+// Fungsi bantu pencocokan kata kunci nama (tidak sensitif huruf besar/kecil)
 function cocokKataKunci(teksSumber: string, kataKunci: string): boolean {
   return teksSumber.toLowerCase().includes(kataKunci.trim().toLowerCase());
 }
 
+// Fitur 6 (Search): Cari transaksi berdasarkan kata kunci nama dan filter kategori
 function cariTransaksi(): void {
   console.log('\n--- CARI TRANSAKSI PEMESANAN TIKET (SEARCH) ---');
 
@@ -651,6 +673,7 @@ function cariTransaksi(): void {
     filterKategori = 'Festival';
   }
 
+  // Saring data yang cocok dengan nama maupun kategori menggunakan .filter()
   const hasilPencarian: TransaksiTiket[] = daftarTransaksi.filter((item: TransaksiTiket) => {
     const cocokNama: boolean =
       kataKunci === '' ? true : cocokKataKunci(item.nama, kataKunci);
@@ -672,6 +695,7 @@ function cariTransaksi(): void {
   console.log('ID | Nama Pembeli       | Kategori | Fase    | Kaos  | Metode        | Total');
   console.log('--------------------------------------------------------------------------------');
 
+  // Cetak setiap hasil pencarian ke layar menggunakan .forEach()
   hasilPencarian.forEach((t: TransaksiTiket) => {
     const idStr: string = String(t.id).padEnd(2, ' ');
     const namaStr: string = t.nama.padEnd(18, ' ');
@@ -687,8 +711,7 @@ function cariTransaksi(): void {
   console.log('================================================================================');
 }
 
-
-
+// Alur kontrol utama program (perulangan menu hingga user memilih 0)
 function mainMenu(): void {
   isiDataAwal();
   tampilkanWelcome();
@@ -736,5 +759,5 @@ function mainMenu(): void {
   console.log('==========================================');
 }
 
+// Jalankan aplikasi
 mainMenu();
-
